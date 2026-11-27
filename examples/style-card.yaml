@@ -1,0 +1,46 @@
+# Examples for the HA Style Card
+# 1) Tile card in a metal frame:
+type: custom:ha-style-card
+card_style: morph-metal
+wrapped_card:
+  type: tile
+  entity: light.living_room
+---
+# 2) Mushroom card with the Neon style:
+type: custom:ha-style-card
+card_style: neon
+wrapped_card:
+  type: custom:mushroom-entity-card
+  entity: switch.coffee_machine
+  tap_action:
+    action: toggle
+---
+# 3) Bubble Card: remove Bubble's own background and border with Bubble's "styles" option
+type: custom:ha-style-card
+card_style: flat-dark-blue-orange
+wrapped_card:
+  type: custom:bubble-card
+  card_type: button
+  entity: light.kitchen
+  styles: |
+    .bubble-button-card-container {
+      background: transparent !important;
+      border: none !important;
+      box-shadow: none !important;
+    }
+---
+# 4) Own colors, border and shadow, plus extra information below the card
+type: custom:ha-style-card
+card_style: default
+bg_color: "#1c2330"
+border_color: "#3fa7ff"
+border_width: 2
+shadow_size: 12
+shadow_color: "#000000"
+wrapped_card:
+  type: statistics-graph
+  entities:
+    - sensor.power
+detail_entities:
+  - entity: sensor.energy_total
+    value_mode: change      # current (default) | change | mean | min | max

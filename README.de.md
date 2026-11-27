@@ -1,0 +1,122 @@
+# HA Style Card
+
+[![Home Assistant Marketplace](https://img.shields.io/badge/Home%20Assistant-Marketplace-blue.svg)](https://www.home-assistant.io/integrations/marketplace/) ![version](https://img.shields.io/github/v/release/Schwippser/ha-style-card?include_prereleases&label=version&color=blue) ![status](https://img.shields.io/badge/status-beta-yellow)
+
+<a href="https://www.buymeacoffee.com/tomreim0s" target="_blank"><img src="https://cdn.buymeacoffee.com/buttons/v2/default-blue.png" alt="Buy Me a Coffee" style="height: 60px !important;width: 217px !important;" ></a>
+
+Setzt **jede Karte** deines Dashboards in einen gestalteten Rahmen: Neon, Glas, Neumorphismus, Flat, Metall oder Minimal. Die **HA Style Card** (`custom:ha-style-card`, mit visuellem Editor) umhüllt eine Home-Assistant-Karte oder eine Custom-Karte (Mushroom, Bubble Card, button-card, ApexCharts, ...) und gibt allen denselben Look. Hintergrund, Rahmen, Schatten und Abstand stellst du im Editor ein, und unter der Karte lassen sich Zusatzwerte anzeigen.
+
+*[English version](README.md)*
+
+
+## Installation
+
+### MARKETPLACE (benutzerdefiniertes Repository)
+
+[![Open your Home Assistant instance and open this repository in the Marketplace.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=Schwippser&repository=ha-style-card&category=plugin)
+
+1. MARKETPLACE → ⋮ → **Benutzerdefinierte Repositories**
+2. Repository: `https://github.com/Schwippser/ha-style-card`, Kategorie **Dashboard**
+3. **HA Style Card** installieren. Vorabversionen bietet der Marketplace nur an, wenn für das Repository „Beta-Versionen anzeigen“ aktiviert ist.
+4. Browser neu laden (ggf. Cache leeren).
+
+### Manuell
+
+1. `dist/ha-style-card.js` nach `/config/www/` kopieren
+2. Einstellungen → Dashboards → ⋮ → **Ressourcen** → `/local/ha-style-card.js` als **JavaScript-Modul** hinzufügen
+
+## 1. Die Karte hinzufügen
+
+1. Ein Dashboard im Bearbeitungsmodus öffnen → **Karte hinzufügen** → **HA Style Card**.
+2. Im visuellen Editor:
+
+| Feld | Was tun |
+|---|---|
+| **Style** | Das Aussehen des Rahmens, siehe Liste unten. |
+| **Kategorie** und **Typ der eingebetteten Karte** | Die Karte, die in den Rahmen kommt. Die Kategorie-Schaltflächen (*Alle*, *Standard*, *Energie*, *Custom*) verkürzen die Liste. Das Dropdown enthält alle eingebauten Karten und jede in deinem Home Assistant installierte Custom-Karte. Deine Favoriten aus der Kartenauswahl von Home Assistant stehen zuerst (mit ★). |
+| **Karteneditor** | Unter dem Dropdown erscheint der normale Editor der gewählten Karte, die eingebettete Karte konfigurierst du also wie gewohnt. Eine Schaltfläche wechselt zwischen visuellem Editor und Code-Editor. |
+| **Styling** | Hintergrund, Rahmen (Farbe, Breite, Stil), äußerer und innerer Schatten, dazu [Statusfarben](#statusfarben). |
+| **Kartenspezifische Einstellungen** | **Vertikaler Innenabstand** der eingebetteten Karte (Standard 4 px). |
+| **Zusätzliche Informationen** | Weitere Werte unter der Karte, siehe [Zusätzliche Informationen](#zusätzliche-informationen). |
+
+3. Speichern. Die eingebettete Karte behält alle Funktionen (Tap-Aktionen, Schieberegler, Diagramme). Ihr eigener Hintergrund wird durchsichtig gemacht, damit der Style des Rahmens durchscheint.
+
+### Styles
+
+| Style | Name im YAML (`card_style`) |
+|---|---|
+| Home-Assistant-Theme | `default` |
+| Neon | `neon` |
+| Neon (Flow) | `neon-flow` |
+| Morph (Glas) | `morph-glass` |
+| Morph (Neo-hell) | `morph-neo-light` |
+| Morph (Neo-dunkel) | `morph-neo-dark` |
+| Flat (dunkelblau/orange) | `flat-dark-blue-orange` |
+| Morph (Metall) | `morph-metal` |
+| Minimal | `minimal` |
+
+YAML der Karte:
+
+```yaml
+type: custom:ha-style-card
+card_style: morph-metal
+wrapper_padding: 4          # optional, px
+wrapped_card:
+  type: tile
+  entity: light.wohnzimmer
+```
+
+Die Styling-Felder heißen `bg_color`, `border_color`, `border_width`, `border_style`, `shadow_size`, `shadow_angle`, `shadow_opacity`, `shadow_color`, `inset_size`, `inset_angle`, `inset_opacity` und `inset_color`. Weitere Beispiele stehen im Ordner `examples`.
+
+## Statusfarben
+
+In der Gruppe **Statusfarben** (innerhalb von **Styling**) kann sich der Rahmen mit dem Zustand einer Entität ändern: Hintergrund, Rahmen und Schatten für **an** und **aus**. Den Status liefert das Feld **Status-Entität**; ist es leer, wird die `entity` der eingebetteten Karte genommen (eine Karte ohne Entität hat keinen Status). „An“ gilt für jeden Zustand außer off, closed, idle, standby, paused, locked, away, unavailable und unknown. Die Statusfarbe hat Vorrang vor der normalen Farbe.
+
+```yaml
+type: custom:ha-style-card
+card_style: neon
+status_entity: light.wohnzimmer     # optional
+card_color_on: "#2a2410"
+card_color_off: "#161a22"
+border_color_on: "#ffb300"
+card_shadow_on: "0 0 14px #ffb30088"
+wrapped_card:
+  type: tile
+  entity: light.wohnzimmer
+```
+
+## Zusätzliche Informationen
+
+Unter **Zusätzliche Informationen** fügst du weitere Entitäten hinzu. Sie erscheinen unter der eingebetteten Karte im Look des gewählten Styles. Für jeden Wert kannst du Name, Symbol, Ausrichtung, Farben und mehr einstellen. Das Feld **Wert** bestimmt, was angezeigt wird:
+
+| Wert | Bedeutung |
+|---|---|
+| **Aktueller Wert** | Der aktuelle Zustand (Standard). |
+| **Änderung im gewählten Zeitraum** | Änderung eines Zählers (zum Beispiel Energie- oder Brennstoffzähler) im Zeitraum. |
+| **Mittelwert / Minimum / Maximum im gewählten Zeitraum** | Statistikwert einer Messgröße im Zeitraum. |
+
+Der Zeitraum ist der, den du mit der **Energie-Datumsauswahl** des Dashboards einstellst (optional mit `collection_key` für eine andere Auswahl). Ohne Datumsauswahl gilt der aktuelle Tag. Die Werte kommen aus der Langzeitstatistik von Home Assistant; beim Laden steht „…“ da, und „—“, wenn die Entität keine Statistik hat. Nur für Werte ohne Attribut.
+
+```yaml
+detail_entities:
+  - entity: sensor.energie_gesamt
+    value_mode: change      # current (Standard) | change | mean | min | max
+```
+
+## Tipps für andere Karten
+
+Die Karte kann nicht jede Eigenheit jeder Custom-Karte kennen. Diese Hinweise helfen in den häufigen Fällen:
+
+- **Bubble Card:** Bubble zeichnet einen eigenen Hintergrund und Rahmen. Entferne beides mit Bubbles eigener Option `styles` in der eingebetteten Karte (siehe `examples/style-card.yaml`). Nutze dafür den YAML-Editor der Style Card und vergiss die Zeile `type: custom:ha-style-card` ganz oben nicht.
+- **button-card:** Sie bestimmt die Icon-Größe selbst. Setze in der eingebetteten Karte `size` für das Icon (zum Beispiel `40px`), wenn die Karte zu groß wirkt.
+- **Mushroom:** Die Icon-Farbe gilt nur, solange die Entität aktiv ist, wie auch ohne Style Card.
+- **Style „Morph (Glas)“:** Er zeichnet als Teil des Designs eine feine helle Linie innerhalb des Rahmens. Bei niedrigen Karten (zum Beispiel einem einzelnen Button) kann das wie ein Doppelrahmen wirken. Wähle dort einen anderen Style.
+
+## Hinweise
+
+- Die eingebettete Karte ist eine normale Karte: Sie wird mit den Home-Assistant-Kartenhelfern erzeugt und erhält alle Aktualisierungen.
+- Diese Karte wird aus demselben Code wie das [HA Ultimate Card Package](https://github.com/Schwippser/ha-ultimate-card-package) gebaut und nutzt dieselben Styles.
+
+## Lizenz
+
+[MIT](LICENSE)
