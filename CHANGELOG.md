@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.2.0 (beta)
+
+- New group **Size** (in *Card-specific settings*): scale the embedded card in percent (30–800 %), aspect ratio, maximum width, minimum height and vertical alignment.
+- Scaling mode: **Enlarge the cell** (the content grows and needs more rows) or **Keep the cell size** (the visible text is enlarged in the middle of the cell, as far as it fits below the name; the field label shows the effective value when the cell limits it).
+- Optional **own name** above the embedded card with its own font size, color, alignment and spacing (`name`, `name_align`, `title_font_size`, `title_color`, `name_gap`). Hide the name inside the embedded card to show only this one, so name and state can have different sizes.
+- The card now fills the grid cell set in the layout tab and reports a row count that matches its content, so the layout editor works again.
+
 ## 0.1.0 (beta)
 
 - First release. Puts any Home Assistant card or custom card into a styled frame (Neon, Neon Flow, Glass, Neumorphism light/dark, Flat, Metal, Minimal).

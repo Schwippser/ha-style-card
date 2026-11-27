@@ -36,7 +36,7 @@ Puts **any card** of your dashboard into a styled frame: Neon, glass, neumorphis
 | **Category** and **Wrapped card type** | Choose the card to put into the frame. The category buttons (*All*, *Standard*, *Energy*, *Custom*) shorten the list. The drop-down contains all built-in cards and every custom card installed in your Home Assistant. Your favorites from the Home Assistant card picker are listed first (marked with ★). |
 | **Card editor** | Below the drop-down the normal editor of the chosen card appears, so you configure the embedded card as usual. A button switches between the visual editor and the code editor. |
 | **Styling** | Background, border (color, width, style), outer shadow and inner shadow, plus [status colors](#status-colors). |
-| **Card-specific settings** | **Vertical padding** of the embedded card (default 4 px). |
+| **Card-specific settings** | **Vertical padding** of the embedded card (default 4 px) and the group [**Size**](#size-and-own-name). |
 | **Extra information** | Additional values shown below the card, see [Extra information](#extra-information). |
 
 3. Save. The embedded card keeps all its functions (tap actions, sliders, graphs). Its own background is made transparent, so the style of the frame shows through.
@@ -67,6 +67,38 @@ wrapped_card:
 ```
 
 The styling fields are `bg_color`, `border_color`, `border_width`, `border_style`, `shadow_size`, `shadow_angle`, `shadow_opacity`, `shadow_color`, `inset_size`, `inset_angle`, `inset_opacity` and `inset_color`. More examples are in the folder `examples`.
+
+## Size and own name
+
+In **Card-specific settings → Size** you can scale the embedded card, for example to show a large number in a small tile. Under **Name (optional)** (top of the editor) you can add an own name above the embedded card.
+
+| Field | YAML | Meaning |
+|---|---|---|
+| **Scale (%)** | `wrapper_scale` | 30–800, default 100. |
+| **Scaling** | `wrapper_scale_mode` | `layout` (default): the cell grows with the content and needs more rows. `fixed`: the cell keeps the size set in the layout tab; the visible text is enlarged in the middle of the area below the name, at most as far as it fits. The value is an upper limit; the field label shows the effective value. |
+| **Aspect ratio** | `wrapper_aspect` | `auto`, `1 / 1`, `4 / 3`, `3 / 2`, `16 / 9`, `2 / 1`. |
+| **Maximum width / Minimum height** | `wrapper_max_width`, `wrapper_min_height` | In px, 0 = off. |
+| **Vertical alignment** | `wrapper_valign` | `top`, `center`, `bottom` (with a fixed height). |
+| **Name** | `name`, `name_align`, `title_font_size`, `title_color`, `name_gap` | Own name above the card (alignment `left`/`center`/`right`, size in px, space below in px, default 8). The name is not scaled. |
+
+To get different sizes for name and state, hide the name inside the embedded card and use the own name of the Style Card.
+
+```yaml
+type: custom:ha-style-card
+card_style: morph-metal
+name: Indoor temperature
+name_align: center
+title_font_size: 16
+wrapper_scale: 400
+wrapper_scale_mode: fixed
+wrapped_card:
+  type: tile
+  entity: sensor.indoor_temperature
+  name: " "
+grid_options:
+  columns: 12
+  rows: 3
+```
 
 ## Status colors
 

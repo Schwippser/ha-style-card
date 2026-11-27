@@ -36,7 +36,7 @@ Setzt **jede Karte** deines Dashboards in einen gestalteten Rahmen: Neon, Glas, 
 | **Kategorie** und **Typ der eingebetteten Karte** | Die Karte, die in den Rahmen kommt. Die Kategorie-Schaltflächen (*Alle*, *Standard*, *Energie*, *Custom*) verkürzen die Liste. Das Dropdown enthält alle eingebauten Karten und jede in deinem Home Assistant installierte Custom-Karte. Deine Favoriten aus der Kartenauswahl von Home Assistant stehen zuerst (mit ★). |
 | **Karteneditor** | Unter dem Dropdown erscheint der normale Editor der gewählten Karte, die eingebettete Karte konfigurierst du also wie gewohnt. Eine Schaltfläche wechselt zwischen visuellem Editor und Code-Editor. |
 | **Styling** | Hintergrund, Rahmen (Farbe, Breite, Stil), äußerer und innerer Schatten, dazu [Statusfarben](#statusfarben). |
-| **Kartenspezifische Einstellungen** | **Vertikaler Innenabstand** der eingebetteten Karte (Standard 4 px). |
+| **Kartenspezifische Einstellungen** | **Vertikaler Innenabstand** der eingebetteten Karte (Standard 4 px) und die Gruppe [**Größe**](#größe-und-eigener-name). |
 | **Zusätzliche Informationen** | Weitere Werte unter der Karte, siehe [Zusätzliche Informationen](#zusätzliche-informationen). |
 
 3. Speichern. Die eingebettete Karte behält alle Funktionen (Tap-Aktionen, Schieberegler, Diagramme). Ihr eigener Hintergrund wird durchsichtig gemacht, damit der Style des Rahmens durchscheint.
@@ -67,6 +67,38 @@ wrapped_card:
 ```
 
 Die Styling-Felder heißen `bg_color`, `border_color`, `border_width`, `border_style`, `shadow_size`, `shadow_angle`, `shadow_opacity`, `shadow_color`, `inset_size`, `inset_angle`, `inset_opacity` und `inset_color`. Weitere Beispiele stehen im Ordner `examples`.
+
+## Größe und eigener Name
+
+Unter **Kartenspezifische Einstellungen → Größe** kannst du die eingebettete Karte skalieren, zum Beispiel um eine große Zahl in einer kleinen Kachel zu zeigen. Unter **Name (optional)** (oben im Editor) fügst du einen eigenen Namen über der eingebetteten Karte hinzu.
+
+| Feld | YAML | Bedeutung |
+|---|---|---|
+| **Skalierung (%)** | `wrapper_scale` | 30–800, Standard 100. |
+| **Skalierung wirkt auf** | `wrapper_scale_mode` | `layout` (Standard): Die Zelle wächst mit dem Inhalt und braucht mehr Zeilen. `fixed`: Die Zelle behält die im Layout-Tab eingestellte Größe; der sichtbare Text wird mittig im Bereich unter dem Namen vergrößert, höchstens so weit, wie er hineinpasst. Der Wert ist eine Obergrenze; das Feldlabel zeigt den wirksamen Wert. |
+| **Seitenverhältnis** | `wrapper_aspect` | `auto`, `1 / 1`, `4 / 3`, `3 / 2`, `16 / 9`, `2 / 1`. |
+| **Maximale Breite / Mindesthöhe** | `wrapper_max_width`, `wrapper_min_height` | In px, 0 = aus. |
+| **Vertikale Ausrichtung** | `wrapper_valign` | `top`, `center`, `bottom` (bei fester Höhe). |
+| **Name** | `name`, `name_align`, `title_font_size`, `title_color`, `name_gap` | Eigener Name über der Karte (Ausrichtung `left`/`center`/`right`, Größe in px, Abstand darunter in px, Standard 8). Der Name wird nicht mitskaliert. |
+
+Für unterschiedliche Größen von Name und Status blendest du den Namen in der eingebetteten Karte aus und nutzt den eigenen Namen der Style Card.
+
+```yaml
+type: custom:ha-style-card
+card_style: morph-metal
+name: Innentemperatur
+name_align: center
+title_font_size: 16
+wrapper_scale: 400
+wrapper_scale_mode: fixed
+wrapped_card:
+  type: tile
+  entity: sensor.innentemperatur
+  name: " "
+grid_options:
+  columns: 12
+  rows: 3
+```
 
 ## Statusfarben
 
