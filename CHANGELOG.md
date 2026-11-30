@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.3.0 (beta)
+
+- New: the **HA Media Player Card** can be put into the frame; style, colors and shadows are taken over.
+- **Clock pill**: the status values of the clock card are shown as a pill below the clock, using the clock card's own statistics.
+- **Morph (metal)** reworked: no text shadow, cleaner edges.
+- Shorter YAML: default values are no longer written to the configuration.
+- German texts are built into the file; no extra translation file needed for a single-file installation.
+
 ## 0.2.0 (beta)
 
 - New group **Size** (in *Card-specific settings*): scale the embedded card in percent (30–800 %), aspect ratio, maximum width, minimum height and vertical alignment.

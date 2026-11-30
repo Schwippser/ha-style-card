@@ -1,5 +1,5 @@
 /* HA Style Card – Einzelkarte, erzeugt aus dem HA Ultimate Card Package (build_style_card.py). Nicht von Hand ändern. */
-/* HA Ultimate Card Package – i18n core (English = source language, German translation embedded; other languages: ./translations/<lang>.json) */
+/* HA Ultimate Card Package – i18n core (English = source language, translation files in ./translations/<lang>.json) */
 (() => {
   if (globalThis.__UCP_SC_I18N) return;
   const stackUrl = () => { try { return (new Error().stack || "").match(/https?:\/\/[^\s)]+?ha-style-card[^\s):]*\.js[^\s):]*/)?.[0] ?? ""; } catch { return ""; } };
@@ -8,8 +8,8 @@
   const query = (scriptUrl.match(/\?[^#]*/) || [""])[0];
   const state = { dict: null, requested: undefined, cache: {}, listeners: new Set(), seen: new WeakSet() };
   const normalize = (value) => String(value || "en").toLowerCase().replace("_", "-");
-  const EMBEDDED = {"de":{"\"{name}\" will be deleted. Cards that already use it keep their values.":"„{name}“ wird gelöscht. Karten, die es schon verwenden, behalten ihre Werte.","Accent color when heating (hex, RGB or theme variable)":"Akzentfarbe beim Heizen (Hex, RGB oder Theme-Variable)","Active":"Aktiv","Active clients":"Clients aktiv","Add extra value":"Zusatzwert hinzufügen","Additional entities (optional)":"Zusätzliche Entitäten (optional)","Air humidity":"Luftfeuchte","Alignment":"Ausrichtung","Apply":"Anwenden","Attribute (optional)":"Attribut (optional)","Attribute instead of state":"Attribut anstelle des Zustands","Average":"Durchschnitt","Back":"Zurück","Background (color or gradient)":"Hintergrund (Farbe oder Verlauf)","Background (off)":"Hintergrund (aus)","Background (on)":"Hintergrund (an)","Bar":"Bar · Balken","Bar thickness in px (optional)":"Balkendicke in px (optional)","Border color":"Rahmenfarbe","Border style":"Rahmenart","Border width (px)":"Rahmenstärke (px)","Bottom":"Unten","Brightness":"Helligkeit","Cancel":"Abbrechen","Capacity":"Kapazität","Card (off)":"Karte (aus)","Card (on)":"Karte (an)","Card-specific settings":"Kartenspezifische Einstellungen","Center":"Mitte","Centered":"Mittig","Charging":"Lädt","Charging power":"Ladeleistung","Climate":"Climate · Klima","Clock":"Clock · Uhr","Close":"Schließen","Color":"Farbe","Color ":"Farbe ","Color picker colors (5 colors, e.g. #ff3b30, #ffb347, var(--primary-color), #4cd964, #4f9cff)":"Farben der Farbauswahl (5 Farben, z. B. #ff3b30, #ffb347, var(--primary-color), #4cd964, #4f9cff)","Color temperature":"Farbtemperatur","Compact":"Kompakt","Control button size (px, default 44)":"Größe Bedienknöpfe (px, Standard 44)","Current":"Aktuell","Current ":"Aktuell ","Custom presets":"Eigene Presets","Cycles":"Zyklen","Dashed":"Gestrichelt","Date and time format (e.g. dd. MMMM or hh:mm)":"Datums- und Uhrzeitformat (z. B. dd. MMMM oder hh:mm)","Date font size":"Schriftgröße Datum","Delete":"Löschen","Delete preset?":"Preset löschen?","Discard":"Verwerfen","Domains on blocklist":"Domains auf Blockliste","Dotted":"Gepunktet","Double":"Doppelt","Drag to reorder":"Zum Sortieren ziehen","E":"O","ENE":"ONO","ESE":"OSO","Edit":"Bearbeiten","Edit extra value":"Zusatzwert bearbeiten","Effect":"Effekt","Elapsed":"Verstrichen","Energy":"Energie","Energy Power Flow":"Energy Power Flow (Energiefluss)","Energy Values":"Energy Values · Energiewerte","Entities (one bar per entity)":"Entitäten (ein Balken pro Entität)","Entities for the history":"Entitäten für den Verlauf","Entity":"Entität","Entity as data source":"Entität als Datenquelle","Entity as data source (optional)":"Entität als Datenquelle (optional)","Entity state":"Entitätszustand","Extra information":"Zusatzinformationen","Extra information font size":"Schriftgröße Zusatzinformationen","Extra values (entities)":"Zusatzwerte (Entitäten)","Fan":"Lüfter","Flat (dark blue/orange)":"Flat (dunkelblau/orange)","Font color (off)":"Schriftfarbe (aus)","Font color (on)":"Schriftfarbe (an)","Forecast font size (px)":"Schriftgröße Vorhersage (px)","Forecast icon color (hex, RGB, color name or theme variable)":"Iconfarbe Vorhersage (Hex, RGB, Farbname oder Theme-Variable)","Forecast icon size (px)":"Icongröße Vorhersage (px)","Forwarded":"Weitergeleitet","From cache":"Aus Cache","Gauge":"Gauge · Rundanzeige","Gauge width (px)":"Gaugebreite (px)","Graph":"Graph · Verlauf","Grid":"Raster","Groove":"Rille","Hide extra information":"Zusatzinformation ausblenden","Hide icon":"Icon ausblenden","Hide name":"Name ausblenden","Hide names":"Namen ausblenden","Home":"Haus","Home Assistant theme":"Home-Assistant-Theme","Humidity":"Feuchte","Icon (optional, e.g. mdi:lightbulb)":"Symbol (optional, z. B. mdi:lightbulb)","Icon color":"Farbe Icon","Icon size (px)":"Icongröße (px)","Inner shadow (angle)":"Schatten innen (Winkel)","Inner shadow (color)":"Schatten innen (Farbe)","Inner shadow (opacity)":"Schatten innen (Deckkraft)","Inner shadow (size)":"Schatten innen (Größe)","Last cycle":"Letzter Zyklus","Last cycle cost":"Kosten letzter Zyklus","Last cycle energy":"Energie letzter Zyklus","Layout":"Darstellung","Left":"Links","Light":"Light · Licht","Line":"Linie","Line width (px)":"Linienstärke (px)","List":"Liste","Maintenance":"Wartung","Manage custom presets":"Eigene Presets verwalten","Marquee":"Laufschrift","Marquee for long names":"Laufschrift bei langen Namen","Maximum value":"Maximalwert","Mediaplayer":"Mediaplayer · Medienplayer","Minimal":"Minimal","Minimum value":"Minimalwert","Mode":"Modus","Morph (glass)":"Morph (Glas)","Morph (metal)":"Morph (Metall)","Morph (neo dark)":"Morph (Neo-dunkel)","Morph (neo light)":"Morph (Neo-hell)","Music":"Musik","My preset":"Mein Preset","NE":"NO","NNE":"NNO","Name":"Name","Name color":"Farbe Name","Name font size (px)":"Schriftgröße Namen (px)","Neon (Flow)":"Neon (Flow)","No border":"Kein Rahmen","No presets saved yet.":"Noch keine Presets gespeichert.","Number of LED segments":"Anzahl LED-Segmente","Off":"Aus","Order (drag the handle)":"Reihenfolge (am Griff ziehen)","Outer shadow (angle)":"Schatten außen (Winkel)","Outer shadow (color)":"Schatten außen (Farbe)","Outer shadow (opacity)":"Schatten außen (Deckkraft)","Outer shadow (size)":"Schatten außen (Größe)","Override background (optional, CSS color or gradient)":"Hintergrund überschreiben (optional, CSS-Farbe oder Verlauf)","Panel":"Panel","Play":"Abspielen","Popup":"Popup","Power":"Leistung","Pressure":"Druck","Profile":"Profil","Projected energy":"Projizierte Energie","Recommendations":"Empfehlungen","Remaining":"Restzeit","Remaining ":"Restzeit ","Remaining runtime":"Restlaufzeit","Remaining time":"Restzeit","Remove":"Entfernen","Rename":"Umbenennen","Rename preset":"Preset umbenennen","Ridge":"Kante","Right":"Rechts","SE":"SO","SSE":"SSO","Save":"Speichern","Save current styling …":"Aktuelles Styling speichern …","Save preset":"Preset speichern","Save preset?":"Preset speichern?","Saves this card's styling as a new preset.":"Speichert das Styling dieser Karte als neues Preset.","Shadow (off)":"Schatten (aus)","Shadow (off) – CSS or theme variable":"Schatten (aus) – CSS oder Theme-Variable","Shadow (on)":"Schatten (an)","Shadow (on) – CSS or theme variable":"Schatten (an) – CSS oder Theme-Variable","Show":"Anzeigen","Show border":"Rahmen anzeigen","Size":"Größe","Solid":"Durchgezogen","Source":"Quelle","State":"State · Zustand","State color":"Farbe State","Status colors":"Status-Farben","Status font size (px)":"Schriftgröße Status (px)","Stored for your HA user, available in every card. A preset contains colors, background, border, shadow, status colors, font and icon sizes and the style.":"Gespeichert für deinen HA-Benutzer, in jeder Karte verfügbar. Ein Preset enthält Farben, Hintergrund, Rahmen, Schatten, Status-Farben, Schrift- und Icongrößen und den Style.","Switch":"Switch · Schalter","The styling values of this card will be reset so the selected style takes full effect. Save as a custom preset first?":"Die Styling-Werte dieser Karte werden zurückgesetzt, damit der gewählte Style wieder rein wirkt. Vorher als eigenes Preset speichern?","Icon (optional)":"Icon (optional)","Name (optional)":"Name (optional)","Time font size":"Schriftgröße Uhrzeit","Title":"Titel","Title (optional)":"Titel (optional)","Top":"Oben","Total clients":"Clients gesamt","Total duration":"Gesamtdauer","Total energy":"Energie gesamt","UV index":"UV-Index","Unique domains":"Eindeutige Domains","Unit":"Einheit","Vertical":"Vertikal","Volume":"Lautstärke","Weather Warning":"Wetter-Warnung","from":"ab","pp":"%-Pkt.","BirdNET":"BirdNET","Date and time":"Datum & Zeit","Last":"Zuletzt","Style wrapper (other cards)":"Style-Hülle (andere Karten)","No wrapped card configured.":"Keine Karte eingebettet.","Card could not be created:":"Karte konnte nicht erstellt werden:","Vertical padding of the wrapped card (px, default 4)":"Vertikaler Innenabstand der eingebetteten Karte (px, Standard 4)","Dial":"Rad","Period":"Zeitraum","Updates":"Updates","Only these entities (optional, replaces the selection above)":"Nur diese Entitäten (optional, ersetzt die Auswahl oben)","Show updates from":"Updates anzeigen von","Marketplace":"Marketplace","Supervisor":"Supervisor","Home Assistant Supervisor (apps)":"Home Assistant Supervisor (Apps)","Exclude update entities":"Update-Entitäten ausschließen","Show versions":"Versionen anzeigen","Also show up-to-date entries":"Auch aktuelle Einträge anzeigen","Supervisor color (optional)":"Farbe Supervisor (optional)","Marketplace color (optional)":"Farbe Marketplace (optional)","Sum":"Summe","Change":"Änderung","Minimum":"Minimum","Maximum":"Maximum","Hour":"Stunde","Value":"Wert","Current value":"Aktueller Wert","Change in selected period":"Änderung im gewählten Zeitraum","Average in selected period":"Mittelwert im gewählten Zeitraum","Minimum in selected period":"Minimum im gewählten Zeitraum","Maximum in selected period":"Maximum im gewählten Zeitraum","Status entity (default: entity of the wrapped card)":"Status-Entität (Standard: Entität der eingebetteten Karte)","Border (on)":"Rahmen (an)","Border (off)":"Rahmen (aus)","Wrapped card type":"Typ der eingebetteten Karte","custom":"Custom","Show code editor":"Code-Editor anzeigen","Show visual editor":"Visuellen Editor anzeigen","All":"Alle","Standard":"Standard","Custom":"Custom","effective":"wirksam","Scaling":"Skalierung wirkt auf","Enlarge the cell":"Zelle mitvergrößern","Keep the cell size":"Zellengröße beibehalten (Inhalt mittig vergrößern)","Name alignment":"Ausrichtung des Namens","Space below the name (px, default 8)":"Abstand unter dem Namen (px, Standard 8)","Scale (%, default 100)":"Skalierung (%, Standard 100)","Aspect ratio":"Seitenverhältnis","Maximum width (px, 0 = unlimited)":"Maximale Breite (px, 0 = unbegrenzt)","Minimum height (px, 0 = automatic)":"Mindesthöhe (px, 0 = automatisch)","Vertical alignment (with fixed height)":"Vertikale Ausrichtung (bei fester Höhe)","Auto":"Auto"}};
-  const loadFile = (code) => state.cache[code] ??= EMBEDDED[code] ? Promise.resolve(EMBEDDED[code]) : fetch(`${base}translations/${code}.json${query}`, { cache: "no-cache" })
+  const EMBED = {de: {"\"{name}\" will be deleted. Cards that already use it keep their values.": "„{name}“ wird gelöscht. Karten, die es schon verwenden, behalten ihre Werte.", "Accent color when heating (hex, RGB or theme variable)": "Akzentfarbe beim Heizen (Hex, RGB oder Theme-Variable)", "Active": "Aktiv", "Active clients": "Clients aktiv", "Add extra value": "Zusatzwert hinzufügen", "Additional entities (optional)": "Zusätzliche Entitäten (optional)", "Air humidity": "Luftfeuchte", "Alignment": "Ausrichtung", "Apply": "Anwenden", "Attribute (optional)": "Attribut (optional)", "Attribute instead of state": "Attribut anstelle des Zustands", "Average": "Durchschnitt", "Back": "Zurück", "Background (color or gradient)": "Hintergrund (Farbe oder Verlauf)", "Background (off)": "Hintergrund (aus)", "Background (on)": "Hintergrund (an)", "Bar": "Bar · Balken", "Bar thickness in px (optional)": "Balkendicke in px (optional)", "Border color": "Rahmenfarbe", "Border style": "Rahmenart", "Border width (px)": "Rahmenstärke (px)", "Bottom": "Unten", "Brightness": "Helligkeit", "Cancel": "Abbrechen", "Capacity": "Kapazität", "Card (off)": "Karte (aus)", "Card (on)": "Karte (an)", "Card type": "Kartentyp", "Card-specific settings": "Kartenspezifische Einstellungen", "Center": "Mitte", "Centered": "Mittig", "Charging": "Lädt", "Charging power": "Ladeleistung", "Climate": "Climate · Klima", "Clock": "Clock · Uhr", "Close": "Schließen", "Color": "Farbe", "Color ": "Farbe ", "Color picker colors (5 colors, e.g. #ff3b30, #ffb347, var(--primary-color), #4cd964, #4f9cff)": "Farben der Farbauswahl (5 Farben, z. B. #ff3b30, #ffb347, var(--primary-color), #4cd964, #4f9cff)", "Color temperature": "Farbtemperatur", "Compact": "Kompakt", "Control button size (px, default 44)": "Größe Bedienknöpfe (px, Standard 44)", "Current": "Aktuell", "Current ": "Aktuell ", "Custom presets": "Eigene Presets", "Cycles": "Zyklen", "Dashed": "Gestrichelt", "Date and time format (e.g. dd. MMMM or hh:mm)": "Datums- und Uhrzeitformat (z. B. dd. MMMM oder hh:mm)", "Date font size": "Schriftgröße Datum", "Delete": "Löschen", "Delete preset?": "Preset löschen?", "Discard": "Verwerfen", "Domains on blocklist": "Domains auf Blockliste", "Dotted": "Gepunktet", "Double": "Doppelt", "Drag to reorder": "Zum Sortieren ziehen", "E": "O", "ENE": "ONO", "ESE": "OSO", "Edit": "Bearbeiten", "Edit extra value": "Zusatzwert bearbeiten", "Effect": "Effekt", "Elapsed": "Verstrichen", "Energy": "Energie", "Energy Power Flow": "Energy Power Flow (Energiefluss)", "Energy Values": "Energy Values · Energiewerte", "Entities (one bar per entity)": "Entitäten (ein Balken pro Entität)", "Entities for the history": "Entitäten für den Verlauf", "Entity": "Entität", "Entity as data source": "Entität als Datenquelle", "Entity as data source (optional)": "Entität als Datenquelle (optional)", "Entity state": "Entitätszustand", "Extra information": "Zusatzinformationen", "Extra information font size": "Schriftgröße Zusatzinformationen", "Extra values (entities)": "Zusatzwerte (Entitäten)", "Fan": "Lüfter", "Flat (dark blue/orange)": "Flat (dunkelblau/orange)", "Font color (off)": "Schriftfarbe (aus)", "Font color (on)": "Schriftfarbe (an)", "Forecast font size (px)": "Schriftgröße Vorhersage (px)", "Forecast icon color (hex, RGB, color name or theme variable)": "Iconfarbe Vorhersage (Hex, RGB, Farbname oder Theme-Variable)", "Forecast icon size (px)": "Icongröße Vorhersage (px)", "Forwarded": "Weitergeleitet", "From cache": "Aus Cache", "Gauge": "Gauge · Rundanzeige", "Gauge width (px)": "Gaugebreite (px)", "Graph": "Graph · Verlauf", "Grid": "Raster", "Groove": "Rille", "Hide extra information": "Zusatzinformation ausblenden", "Hide icon": "Icon ausblenden", "Hide name": "Name ausblenden", "Hide names": "Namen ausblenden", "Home": "Haus", "Home Assistant theme": "Home-Assistant-Theme", "Humidity": "Feuchte", "Icon (optional, e.g. mdi:lightbulb)": "Symbol (optional, z. B. mdi:lightbulb)", "Icon color": "Farbe Icon", "Icon size (px)": "Icongröße (px)", "Inner shadow (angle)": "Schatten innen (Winkel)", "Inner shadow (color)": "Schatten innen (Farbe)", "Inner shadow (opacity)": "Schatten innen (Deckkraft)", "Inner shadow (size)": "Schatten innen (Größe)", "Last cycle": "Letzter Zyklus", "Last cycle cost": "Kosten letzter Zyklus", "Last cycle energy": "Energie letzter Zyklus", "Layout": "Darstellung", "Left": "Links", "Light": "Light · Licht", "Line": "Linie", "Line width (px)": "Linienstärke (px)", "List": "Liste", "Maintenance": "Wartung", "Manage custom presets": "Eigene Presets verwalten", "Marquee": "Laufschrift", "Marquee for long names": "Laufschrift bei langen Namen", "Maximum value": "Maximalwert", "Mediaplayer": "Mediaplayer · Medienplayer", "Minimal": "Minimal", "Minimum value": "Minimalwert", "Mode": "Modus", "Morph (glass)": "Morph (Glas)", "Morph (metal)": "Morph (Metall)", "Morph (neo dark)": "Morph (Neo-dunkel)", "Morph (neo light)": "Morph (Neo-hell)", "Music": "Musik", "My preset": "Mein Preset", "NE": "NO", "NNE": "NNO", "Name": "Name", "Name color": "Farbe Name", "Name font size (px)": "Schriftgröße Namen (px)", "Neon (Flow)": "Neon (Flow)", "No border": "Kein Rahmen", "No presets saved yet.": "Noch keine Presets gespeichert.", "Number of LED segments": "Anzahl LED-Segmente", "Off": "Aus", "Order (drag the handle)": "Reihenfolge (am Griff ziehen)", "Outer shadow (angle)": "Schatten außen (Winkel)", "Outer shadow (color)": "Schatten außen (Farbe)", "Outer shadow (opacity)": "Schatten außen (Deckkraft)", "Outer shadow (size)": "Schatten außen (Größe)", "Override background (optional, CSS color or gradient)": "Hintergrund überschreiben (optional, CSS-Farbe oder Verlauf)", "Panel": "Panel", "Play": "Abspielen", "Popup": "Popup", "Power": "Leistung", "Pressure": "Druck", "Profile": "Profil", "Projected energy": "Projizierte Energie", "Recommendations": "Empfehlungen", "Remaining": "Restzeit", "Remaining ": "Restzeit ", "Remaining runtime": "Restlaufzeit", "Remaining time": "Restzeit", "Remove": "Entfernen", "Rename": "Umbenennen", "Rename preset": "Preset umbenennen", "Ridge": "Kante", "Right": "Rechts", "SE": "SO", "SSE": "SSO", "Save": "Speichern", "Save current styling …": "Aktuelles Styling speichern …", "Save preset": "Preset speichern", "Save preset?": "Preset speichern?", "Saves this card's styling as a new preset.": "Speichert das Styling dieser Karte als neues Preset.", "Shadow (off)": "Schatten (aus)", "Shadow (off) – CSS or theme variable": "Schatten (aus) – CSS oder Theme-Variable", "Shadow (on)": "Schatten (an)", "Shadow (on) – CSS or theme variable": "Schatten (an) – CSS oder Theme-Variable", "Show": "Anzeigen", "Show border": "Rahmen anzeigen", "Size": "Größe", "Solid": "Durchgezogen", "Source": "Quelle", "State": "State · Zustand", "State color": "Farbe State", "Status colors": "Status-Farben", "Status font size (px)": "Schriftgröße Status (px)", "Stored for your HA user, available in every card. A preset contains colors, background, border, shadow, status colors, font and icon sizes and the style.": "Gespeichert für deinen HA-Benutzer, in jeder Karte verfügbar. Ein Preset enthält Farben, Hintergrund, Rahmen, Schatten, Status-Farben, Schrift- und Icongrößen und den Style.", "Switch": "Switch · Schalter", "The styling values of this card will be reset so the selected style takes full effect. Save as a custom preset first?": "Die Styling-Werte dieser Karte werden zurückgesetzt, damit der gewählte Style wieder rein wirkt. Vorher als eigenes Preset speichern?", "Icon (optional)": "Icon (optional)", "Name (optional)": "Name (optional)", "Time font size": "Schriftgröße Uhrzeit", "Title": "Titel", "Title (optional)": "Titel (optional)", "Top": "Oben", "Total clients": "Clients gesamt", "Total duration": "Gesamtdauer", "Total energy": "Energie gesamt", "UV index": "UV-Index", "Unique domains": "Eindeutige Domains", "Unit": "Einheit", "Vertical": "Vertikal", "Volume": "Lautstärke", "Weather Warning": "Wetter-Warnung", "from": "ab", "pp": "%-Pkt.", "BirdNET": "BirdNET", "Date and time": "Datum & Zeit", "Last": "Zuletzt", "Style wrapper (other cards)": "Style-Hülle (andere Karten)", "No wrapped card configured.": "Keine Karte eingebettet.", "Card could not be created:": "Karte konnte nicht erstellt werden:", "Vertical padding of the wrapped card (px, default 4)": "Vertikaler Innenabstand der eingebetteten Karte (px, Standard 4)", "Dial": "Rad", "Period": "Zeitraum", "Updates": "Updates", "Only these entities (optional, replaces the selection above)": "Nur diese Entitäten (optional, ersetzt die Auswahl oben)", "Show updates from": "Updates anzeigen von", "Marketplace": "Marketplace", "Supervisor": "Supervisor", "Home Assistant Supervisor (apps)": "Home Assistant Supervisor (Apps)", "Exclude update entities": "Update-Entitäten ausschließen", "Show versions": "Versionen anzeigen", "Also show up-to-date entries": "Auch aktuelle Einträge anzeigen", "Supervisor color (optional)": "Farbe Supervisor (optional)", "Marketplace color (optional)": "Farbe Marketplace (optional)", "Sum": "Summe", "Change": "Änderung", "Minimum": "Minimum", "Maximum": "Maximum", "Hour": "Stunde", "Value": "Wert", "Current value": "Aktueller Wert", "Change in selected period": "Änderung im gewählten Zeitraum", "Average in selected period": "Mittelwert im gewählten Zeitraum", "Minimum in selected period": "Minimum im gewählten Zeitraum", "Maximum in selected period": "Maximum im gewählten Zeitraum", "Status entity (default: entity of the wrapped card)": "Status-Entität (Standard: Entität der eingebetteten Karte)", "Border (on)": "Rahmen (an)", "Border (off)": "Rahmen (aus)", "Font size of the extra information (px)": "Schriftgröße der Zusatzinformationen (px)", "Chip color (optional, e.g. #00e5ff)": "Farbe der Chips (optional, z. B. #00e5ff)", "Wrapped card type": "Typ der eingebetteten Karte", "custom": "Custom", "Show code editor": "Code-Editor anzeigen", "Show visual editor": "Visuellen Editor anzeigen", "All": "Alle", "Standard": "Standard", "Custom": "Custom", "effective": "wirksam", "Scaling": "Skalierung wirkt auf", "Enlarge the cell": "Zelle mitvergrößern", "Keep the cell size": "Zellengröße beibehalten (Inhalt mittig vergrößern)", "Name alignment": "Ausrichtung des Namens", "Space below the name (px, default 8)": "Abstand unter dem Namen (px, Standard 8)", "Scale (%, default 100)": "Skalierung (%, Standard 100)", "Aspect ratio": "Seitenverhältnis", "Maximum width (px, 0 = unlimited)": "Maximale Breite (px, 0 = unbegrenzt)", "Minimum height (px, 0 = automatic)": "Mindesthöhe (px, 0 = automatisch)", "Vertical alignment (with fixed height)": "Vertikale Ausrichtung (bei fester Höhe)", "Auto": "Auto"}};
+  const loadFile = (code) => state.cache[code] ??= EMBED[code] ? Promise.resolve(EMBED[code]) : fetch(`${base}translations/${code}.json${query}`, { cache: "no-cache" })
     .then((response) => response.ok ? response.json() : null).catch(() => null);
   async function load(lang) {
     for (const code of [...new Set([lang, lang.split("-")[0]])]) {
@@ -152,6 +152,7 @@ window.customCards = window.customCards || [];
 /* ---------- HA Ultimate Card Package ---------- */
 
 const UCP_TAG = "ha-style-card";
+const UCP_WRAP_OWN = ["ha-weather-forecast-card", "ha-active-entities-card", "ha-washer-status-card", "ha-clock-cover-card", "ha-media-player-card", "ha-energy-values-card"];
 const UCP_WRAP_BUILTIN = ["alarm-panel","area","button","calendar","clock","conditional","entities","entity","entity-filter","gauge","glance","grid","heading","history-graph","horizontal-stack","humidifier","iframe","light","logbook","map","markdown","media-control","picture","picture-elements","picture-entity","picture-glance","plant-status","sensor","shopping-list","statistic","statistics-graph","thermostat","tile","todo-list","vertical-stack","weather-forecast","energy-date-selection","energy-usage-graph","energy-solar-graph","energy-gas-graph","energy-water-graph","energy-distribution","energy-sources-table","energy-devices-graph","energy-devices-detail-graph","energy-grid-neutrality-gauge","energy-solar-consumed-gauge","energy-carbon-consumed-gauge","energy-self-sufficiency-gauge"];
 const UCP_TYPE = "custom:" + UCP_TAG;
 const UCP_EDITOR = UCP_TAG + "-editor";
@@ -436,7 +437,7 @@ const UCP_DEFAULT_HIDDEN = { slider: [0], mediaplayer: [1], light: [0], washdata
 
 const UCP_LABELS = {
 
-     up_sources: "Show updates from", up_exclude: "Exclude update entities", up_show_versions: "Show versions", up_show_all: "Also show up-to-date entries", up_color_supervisor: "Supervisor color (optional)", up_color_marketplace: "Marketplace color (optional)",         
+  al_color: "Chip color (optional, e.g. #00e5ff)",    up_sources: "Show updates from", up_exclude: "Exclude update entities", up_show_versions: "Show versions", up_show_all: "Also show up-to-date entries", up_color_supervisor: "Supervisor color (optional)", up_color_marketplace: "Marketplace color (optional)",         
 
    wrapper_padding: "Vertical padding of the wrapped card (px, default 4)", name_align: "Name alignment", name_gap: "Space below the name (px, default 8)", wrapper_scale: "Scale (%, default 100)", wrapper_scale_mode: "Scaling", wrapper_aspect: "Aspect ratio", wrapper_max_width: "Maximum width (px, 0 = unlimited)", wrapper_min_height: "Minimum height (px, 0 = automatic)", wrapper_valign: "Vertical alignment (with fixed height)",    
   name: "Name (optional)", 
@@ -457,11 +458,11 @@ const UCP_LABELS = {
 
   mp_button_size: "Control button size (px, default 44)", gauge_width: "Gauge width (px)", 
 
-  ...NB_LABELS,   entity: "Entity", icon: "Icon (optional, e.g. mdi:lightbulb)",
+  ...NB_LABELS,  card_type: "Card type", entity: "Entity", icon: "Icon (optional, e.g. mdi:lightbulb)",
 
    clock_style: "Layout", clock_size: "Size",
   clock_time_font_size: "Time font size", clock_date_font_size: "Date font size",
-  clock_detail_font_size: "Extra information font size",
+  clock_detail_font_size: "Extra information font size", detail_font_size: "Font size of the extra information (px)",   
 
      state_attribute: "Attribute instead of state", state_date_format: "Date and time format (e.g. dd. MMMM or hh:mm)",
 
@@ -481,8 +482,19 @@ function ucpConfig(config) {
   const toggleTap = ({});
   return { detail_align: horizontal ? "left" : "center", led_segments: 24, ...toggleTap,
     ...(({})),
-    ...UCP_CARDS[card_type].defaults, ...settings, title_align: horizontal ? "left" : "center", // Das große Icon in der Mitte gibt es nicht mehr (Schalten über den Status-Text)
+    ...UCP_CARDS[card_type].defaults, ...settings, title_align: settings.title_align ?? (horizontal ? "left" : "center"), // Das große Icon in der Mitte gibt es nicht mehr (Schalten über den Status-Text)
     hide_main_icon: true, name, name_marquee, type: UCP_TYPE, card_type };
+}
+
+function ucpLeanConfig(c) {
+  const base = ucpConfig({ card_type: c.card_type }), out = {};
+  for (const [k, v] of Object.entries(c)) {
+    if (k === "card_type" || v === undefined || v === null) continue;
+    if (k === "detail_builtin_settings" && false) continue;
+    if (k !== "type" && JSON.stringify(v) === JSON.stringify(base[k])) continue;
+    out[k] = v;
+  }
+  return out;
 }
 
 class UltimateCardEditor extends HTMLElement {
@@ -900,8 +912,8 @@ class UltimateCardEditor extends HTMLElement {
       this._form2.schema = ucpTrSchema([ucpGroup("Styling", [...ucpStylingBase(c.card_type), ...styling, ...((([ucpGroup("Status colors", ucpWrapStatusRows())])))]),
         ...(rest.length ? [ucpGroup("Card-specific settings", rest)] : [])]);
       this._ensureDetailPanel();
-      this._detailForm.schema = ucpTrSchema((UCP_DETAIL_LABELS[c.card_type] ?? []).map((label, index) =>
-        this._detailSchema(label, ucpDetailKey("builtin", index), (undefined))));
+      this._detailForm.schema = ucpTrSchema([ucpText("detail_font_size"), ...(UCP_DETAIL_LABELS[c.card_type] ?? []).map((label, index) =>
+        this._detailSchema(label, ucpDetailKey("builtin", index), (undefined)))]);
     }
     this._ensureDetailPanel();
     this._form.hass = this._form2.hass = this._detailForm.hass = this._hass;
@@ -921,6 +933,7 @@ class UltimateCardEditor extends HTMLElement {
       this._detailData(detailData, ucpDetailKey("builtin", index), this._builtinDetail(c, index));
     });
     {}
+    detailData.detail_font_size = c.detail_font_size != null ? String(c.detail_font_size) : undefined;
     this._detailForm.data = detailData;
     {}
     this._form.data = data;
@@ -1202,8 +1215,7 @@ class UltimateCardEditor extends HTMLElement {
   }
 
   _emitConfig() {
-    const config = { ...this._config };
-    delete config.card_type;
+    const config = ucpLeanConfig(this._config);
     if (config.card_style != null) config.card_style = ucpStyleOut(config.card_style);
     this.dispatchEvent(new CustomEvent("config-changed", {
       detail: { config }, bubbles: true, composed: true,
@@ -1353,6 +1365,10 @@ const UCP_STYLE = /* css */ `
   .unit { color: var(--u-muted); }
   .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 82px), 1fr)); gap: 8px; padding: 10px 0 0; margin: 12px 0 0; border-top: 1px solid var(--u-edge); }
   .clock-stats { grid-template-columns: minmax(0, 1fr); }
+  ha-card.music-clock { container-type: inline-size; display: flex; flex-direction: column; min-height: 100%; padding: clamp(16px, 4%, 34px) 0 10px; position: relative; isolation: isolate; --music-glass-inset: clamp(6px, 1.4cqi, 16px); border-radius: max(18px, var(--ha-card-border-radius, 16px)); }
+  .music-clock .center { gap: 10px; }
+  .music-clock .clock-stats { border: 0; padding: 0; }
+  .music-clock .stat { display: flex; flex-wrap: wrap; justify-content: center; gap: .45em; border: 1px solid var(--u-edge); border-radius: 999px; padding: 4px 12px; }
   .stat { min-width: 0; overflow-wrap: anywhere; }
   .stat dt, .stat dd { margin: 0; }
   .stat dd { font-weight: 600; color: var(--stat-fg, inherit); }
@@ -1372,7 +1388,7 @@ const UCP_STYLE = /* css */ `
   .clock { color: var(--u-accent); font-weight: 700; font-variant-numeric: tabular-nums; line-height: 1.05; }
   .analog { width: min(100%, var(--clock-size)); color: var(--u-accent); }
   .range { width: 100%; min-width: 0; accent-color: var(--u-accent); margin: 0; }
-  .al { --al-c: var(--title-icon-color, var(--u-accent, #3ba7d9)); display: grid; gap: 14px; width: 100%; text-align: start; }
+  .al { --al-c: var(--al-color, var(--title-icon-color, var(--u-accent, #3ba7d9))); display: grid; gap: 14px; width: 100%; text-align: start; }
   .light { width: 100%; }
   .presets button.on { border-color: var(--u-warn); color: var(--u-warn); }
   .range.vertical { writing-mode: vertical-lr; direction: rtl; width: 28px; height: 96px; }
@@ -1383,7 +1399,12 @@ const UCP_STYLE = /* css */ `
   :host([data-wrapper]) { height: 100%; }
   :host([data-cc]) ha-card { padding: 8px 10px; }
   :host { display: block; height: 100%; }
-  :host ha-card.ucp-wrap { height: 100%; padding: 0; box-sizing: border-box; overflow: hidden; }
+  :host ha-card.ucp-wrap { height: 100%; padding: 0; box-sizing: border-box; overflow: hidden; display: flex; flex-direction: column; }
+  .ucp-wrap-inner { flex: 1 1 auto; min-height: 0; }
+  .ucp-wrap-inner > * { display: block; height: 100%; }
+  ha-card.ucp-wrap .stats { margin-top: 18px; padding-top: 4px; }
+  :host([data-clock]) ha-card.ucp-wrap .stats { display: flex; flex-wrap: wrap; justify-content: center; }
+  :host([data-clock]) ha-card.ucp-wrap .stat { display: flex; flex-wrap: wrap; justify-content: center; gap: .45em; padding: 4px 12px; }
   .ucp-wrap-inner { padding: 0; color: var(--u-text); --ha-card-background: transparent; --ha-card-box-shadow: none; --ha-card-border-width: 0px; --ha-card-border-color: transparent; --primary-text-color: var(--u-text); --secondary-text-color: var(--u-muted); --primary-color: var(--u-accent); --divider-color: var(--u-edge); --ha-color-form-background: var(--u-surface); --mdc-text-field-fill-color: var(--u-surface); --input-fill-color: var(--u-surface); }
   .forecast { display: flex; justify-content: center; flex-wrap: wrap; gap: 2px; margin: 12px -8px 0; }
   .forecast > div { flex: 1 1 46px; min-width: 46px; padding: 5px 3px; border: 1px solid var(--u-edge); border-radius: 9px; display: grid; justify-items: center; gap: 3px; }
@@ -1415,6 +1436,7 @@ const UCP_STYLE = /* css */ `
   :host([data-card-style="neon"]) .bar { border: 1px solid color-mix(in srgb, var(--c1) 38%, transparent); }
   :host([data-card-style="glassmorphism"]) ha-card { position: relative; --u-text: #f6f9fd; --u-muted: #d7e4ed; --u-edge: color-mix(in srgb, #dceaf3 30%, transparent); --u-surface: #a5d2eb1a; --nb-text: var(--u-text); --nb-muted: var(--u-muted); --nb-title-color: var(--u-text); --nb-bg: linear-gradient(155deg, #344352 0%, #151b24 48%, #090d14 100%); border: 1px solid rgba(218, 234, 243, .58); background: linear-gradient(155deg, #344352 0%, #151b24 48%, #090d14 100%); box-shadow: inset 0 1px 9px #d8eeff33, inset 0 -2px 14px #d8eeff18, var(--ha-card-box-shadow, none); }
   :host([data-card-style="glassmorphism"]) .stat, :host([data-card-style="glassmorphism"]) button { backdrop-filter: blur(8px); }
+  :host([data-card-style="glassmorphism"]) .music-clock .stat { background: #a5d2eb1a; }
   :host([data-card-style="glassmorphism"]) ha-card::after { content: ""; position: absolute; pointer-events: none; z-index: 2; inset: var(--music-glass-inset, 8px); border-radius: max(10px, calc(max(18px, var(--ha-card-border-radius, 16px)) - var(--music-glass-inset, 8px))); border: 1px solid #a9e3efc7; box-shadow: inset 0 1px 8px #92daef38, 0 0 9px #92daef24; mask-image: linear-gradient(#000, #000c 24%, transparent 86%); }
   :host([data-card-style="neumorphism"]) { --u-bg: #e0e5ec; --u-text: #44566c; --u-muted: #7a8aa0; --u-accent: #0ea5b7; --u-second: #ff8a1f; --u-good: #16a085; --u-surface: #e0e5ec; --u-edge: transparent; --neu-hi: #ffffff; --neu-lo: #a3b1c6; --neu-out: 10px 10px 22px var(--neu-lo), -10px -10px 22px var(--neu-hi); --neu-out-s: 4px 4px 8px var(--neu-lo), -4px -4px 8px var(--neu-hi); --neu-in: inset 5px 5px 10px var(--neu-lo), inset -5px -5px 10px var(--neu-hi); }
   :host([data-card-style="neumorphism"]) ha-card { background: var(--u-bg); border: none; border-radius: 24px; box-shadow: var(--neu-out); --nb-bg: #e0e5ec; --nb-text: #44566c; --nb-muted: #7a8aa0; --nb-title-color: #44566c; --nb-radius: 24px; --nb-shadow: var(--neu-out); --nb-border: 0 solid transparent; }
@@ -1452,7 +1474,7 @@ const UCP_STYLE = /* css */ `
   :host([data-card-style="flat"]) .progress span { background: var(--u-accent); border-radius: 6px; }
   :host([data-card-style="flat"]) .value, :host([data-card-style="flat"]) .clock { color: #fff; }
   :host([data-card-style="skeuomorph"]) { --u-bg: #3a3f47; --u-text: #eceff3; --u-muted: #aab2bd; --u-accent: #ffb454; --u-second: #5ec8d8; --u-good: #7bd88f; --u-surface: #00000030; --u-edge: #00000066; }
-  :host([data-card-style="skeuomorph"]) ha-card { background: linear-gradient(180deg, #4d535c 0%, #3a3f47 45%, #2b2f36 100%); border: 1px solid #1c1f24; border-radius: 14px; box-shadow: inset 0 1px 0 #ffffff40, inset 0 -2px 4px #00000066, 0 4px 10px #0009; text-shadow: 0 1px 0 #000a; --nb-bg: linear-gradient(180deg, #4d535c, #2b2f36); --nb-text: #eceff3; --nb-muted: #aab2bd; --nb-title-color: #eceff3; --nb-radius: 14px; --nb-border: 1px solid #1c1f24; }
+  :host([data-card-style="skeuomorph"]) ha-card { background: linear-gradient(180deg, #4d535c 0%, #3a3f47 45%, #2b2f36 100%); border: 1px solid #1c1f24; border-radius: 14px; box-shadow: inset 0 1px 0 #ffffff40, inset 0 -2px 4px #00000066, 0 4px 10px #0009; --nb-bg: linear-gradient(180deg, #4d535c, #2b2f36); --nb-text: #eceff3; --nb-muted: #aab2bd; --nb-title-color: #eceff3; --nb-radius: 14px; --nb-border: 1px solid #1c1f24; }
   :host([data-card-style="skeuomorph"]) button, :host([data-card-style="skeuomorph"]) .round { background: linear-gradient(180deg, #666d78, #3b4048); border: 1px solid #1c1f24; border-radius: 10px; box-shadow: inset 0 1px 0 #ffffff55, 0 2px 3px #0008; }
   :host([data-card-style="skeuomorph"]) button:active:not(:disabled) { background: linear-gradient(180deg, #2b2f36, #3b4048); box-shadow: inset 0 2px 5px #000b; }
   :host([data-card-style="skeuomorph"]) button:hover:not(:disabled) { border-color: var(--u-accent); }
@@ -1517,7 +1539,7 @@ class UltimateCardPackage extends HTMLElement {
   }
 
   static getConfigElement() { return document.createElement(UCP_EDITOR); }
-  static getStubConfig() { return ucpConfig({}); }
+  static getStubConfig() { return ucpLeanConfig(ucpConfig({})); }
   getCardSize() { return this._wrapEl?.getCardSize?.() ?? 2; }
   // Standardgröße im Sections-View: [Spalten, Zeilen]; Zeilen sind bewusst knapp (Zeile = 56 px + 8 px Abstand) und per Drag änderbar
   
@@ -1548,7 +1570,7 @@ class UltimateCardPackage extends HTMLElement {
     }
     if (status && String(c["card_shadow_" + status] ?? "").trim()) eff.shadow_full = c["card_shadow_" + status];
     this._effConfig = eff;
-    for (const [key, name] of [["title_color", "--title-color"], ["title_icon_color", "--title-icon-color"], ["state_color", "--state-color"]]) {
+    for (const [key, name] of [["title_color", "--title-color"], ["title_icon_color", "--title-icon-color"], ["al_color", "--al-color"], ["state_color", "--state-color"]]) {
       const color = ucpColorValue(eff[key]);
       if (color) this.style.setProperty(name, color); else this.style.removeProperty(name);
     }
@@ -1687,7 +1709,7 @@ class UltimateCardPackage extends HTMLElement {
     });
     const stats = ucpSortDetails([...builtins, ...extra], c.detail_order).map(([, entry]) => entry).filter(([label, value, , settings]) => label && value != null && value !== "" && settings?.hide !== true);
     if (!stats.length) return "";
-    const detailFontSize = ucpIsClock(c.card_type) ? ucpNum(c.clock_detail_font_size) : null;
+    const detailFontSize = ucpNum(c.detail_font_size) || (ucpIsClock(c.card_type) ? ucpNum(c.clock_detail_font_size) : null);
     const fontStyle = detailFontSize > 0 ? ` style="--clock-detail-font-size:${detailFontSize}px"` : "";
     return `<dl class="stats${ucpIsClock(c.card_type) ? " clock-stats" : ""}"${fontStyle}>${stats.map(([label, value, icon, settings, statState, statType]) => {
       const setting = (key) => ucpDetailSetting(c, settings, key);
@@ -1732,14 +1754,17 @@ class UltimateCardPackage extends HTMLElement {
     }
     // Zusatzinformationen (detail_entities) unterhalb der eingebetteten Karte
     const statsBox = this._body.querySelector(".ucp-wrap-stats");
-    const stats = this._stats();
+    const isClock = c.wrapped_card?.type === "custom:ha-clock-cover-card";
+    const stats = isClock ? "" : this._stats();
     if (statsBox && this._markup !== stats) {
       this._markup = stats;
       statsBox.innerHTML = stats;
       statsBox.style.paddingBottom = stats ? "12px" : "0";
       if (stats) ucpBindTitleIcons(statsBox);
     }
-    const cfg = c.wrapped_card;
+    this.toggleAttribute("data-clock", c.wrapped_card?.type === "custom:ha-clock-cover-card");
+    // Uhr-Karte: Zusatzinformationen zeichnet die Uhr selbst (direkt unter der Uhr, Cover liegt dahinter)
+    const cfg = isClock ? { ...c.wrapped_card, ...(c.detail_entities ? { detail_entities: c.detail_entities } : {}), ...(c.detail_font_size ? { detail_font_size: c.detail_font_size } : {}) } : c.wrapped_card;
     const key = JSON.stringify(cfg ?? null);
     if (this._wrapKey !== key) {
       this._wrapKey = key;
@@ -1850,8 +1875,26 @@ class UltimateCardPackage extends HTMLElement {
     window.dispatchEvent(new CustomEvent("ucp-eff-scale"));
   }
 
+  // Design an eigene Karten weitergeben: Regeln des gewählten Styles (:host([data-card-style="…"]) …) als Stylesheet in die Shadow-DOM der eingebetteten Karte
+  _wrapDesign() {
+    const root = this._wrapEl?.shadowRoot;
+    const tag = this._wrapEl?.localName || "";
+    if (!root || !UCP_WRAP_OWN.includes(tag)) return;
+    const key = this.getAttribute("data-card-style") || "default";
+    if (this._designSheet?.root === root && this._designSheet.key === key) return;
+    try {
+      const prefix = ':host([data-card-style="' + key + '"])';
+      const css = UCP_STYLE.split("\n").filter((line) => line.includes(prefix) && !line.includes("ha-card")).join("\n").split(prefix).join(":host").replace(/--u-bg:[^;]+;/g, "") + "\n.stats { padding-top: 4px; }\nha-card.music-clock .clock-stats { margin-top: 18px; padding-top: 4px; }";
+      const sheet = this._designSheet?.root === root ? this._designSheet.sheet : new CSSStyleSheet();
+      sheet.replaceSync(css);
+      if (this._designSheet?.root !== root) root.adoptedStyleSheets = [...root.adoptedStyleSheets, sheet];
+      this._designSheet = { root, sheet, key };
+    } catch { /* ältere Browser: Design bleibt neutral */ }
+  }
+
   _wrapTighten() {
     this._wrapSize();
+    this._wrapDesign();
     const root = this._wrapEl?.shadowRoot;
     if (!root) return;
     const pad = Number(this._config.wrapper_padding);
