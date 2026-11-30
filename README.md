@@ -41,6 +41,10 @@ Puts **any card** of your dashboard into a styled frame: Neon, glass, neumorphis
 
 3. Save. The embedded card keeps all its functions (tap actions, sliders, graphs). Its own background is made transparent, so the style of the frame shows through.
 
+### Paste a copied card
+
+Copy any card in the Home Assistant dashboard editor (card menu → **Copy**). In the editor of the Style Card a button **Paste from clipboard (card type)** appears next to the category buttons. One click puts the copied card, with its whole configuration, into the frame. The button is only shown while Home Assistant holds a copied card in this browser tab.
+
 ### Styles
 
 | Style | Name in YAML (`card_style`) |
@@ -143,6 +147,8 @@ The card cannot know every quirk of every custom card. These hints help in the u
 - **button-card:** It sizes the icon on its own. Set `size` for the icon (for example `40px`) in the embedded card if the card looks too big.
 - **Mushroom:** The icon color applies only while the entity is active, as without the Style Card.
 - **Style "Morph (glass)":** It draws a fine light line inside the frame as part of the design. On low cards (for example a single button) it can look like a double border. Choose another style there.
+
+- **HA Media Player Card, HA Clock Cover Card:** Our own cards take over the style, colors and shadows of the frame. With the clock card the status values are shown as a pill below the clock.
 
 ## Notes
 

@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.1 (beta)
+
+- New: button **Paste from clipboard** in the editor. Copy any card with the Home Assistant menu, then insert it into the Style Card with one click.
+
 ## 0.3.0 (beta)
 
 - New: the **HA Media Player Card** can be put into the frame; style, colors and shadows are taken over.

@@ -41,6 +41,10 @@ Setzt **jede Karte** deines Dashboards in einen gestalteten Rahmen: Neon, Glas, 
 
 3. Speichern. Die eingebettete Karte behält alle Funktionen (Tap-Aktionen, Schieberegler, Diagramme). Ihr eigener Hintergrund wird durchsichtig gemacht, damit der Style des Rahmens durchscheint.
 
+### Kopierte Karte einfügen
+
+Kopiere eine beliebige Karte im Dashboard-Editor von Home Assistant (Kartenmenü → **Kopieren**). Im Editor der Style Card erscheint neben den Kategorie-Knöpfen der Knopf **Aus Zwischenablage einfügen (Kartentyp)**. Ein Klick setzt die kopierte Karte samt ihrer ganzen Konfiguration in den Rahmen. Der Knopf wird nur angezeigt, solange Home Assistant in diesem Browser-Tab eine kopierte Karte hält.
+
 ### Styles
 
 | Style | Name im YAML (`card_style`) |
@@ -143,6 +147,8 @@ Die Karte kann nicht jede Eigenheit jeder Custom-Karte kennen. Diese Hinweise he
 - **button-card:** Sie bestimmt die Icon-Größe selbst. Setze in der eingebetteten Karte `size` für das Icon (zum Beispiel `40px`), wenn die Karte zu groß wirkt.
 - **Mushroom:** Die Icon-Farbe gilt nur, solange die Entität aktiv ist, wie auch ohne Style Card.
 - **Style „Morph (Glas)“:** Er zeichnet als Teil des Designs eine feine helle Linie innerhalb des Rahmens. Bei niedrigen Karten (zum Beispiel einem einzelnen Button) kann das wie ein Doppelrahmen wirken. Wähle dort einen anderen Style.
+
+- **HA Media Player Card, HA Clock Cover Card:** Unsere eigenen Karten übernehmen Stil, Farben und Schatten des Rahmens. Bei der Uhr-Karte erscheinen die Statuswerte als Pille unter der Uhr.
 
 ## Hinweise
 
