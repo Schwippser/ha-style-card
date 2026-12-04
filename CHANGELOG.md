@@ -1,8 +1,24 @@
 # Changelog
 
+## 0.4.0 (beta)
+
+- New: **color field** for all colors in the Styling area: theme color chips, color picker with opacity, **gradients** (linear/radial, with transparency, with presets) for background and card (on), text mode for any CSS value, reset button. Values are still stored as plain CSS.
+- Styling area reorganized: collapsible groups **Background**, **Name (color and spacing)**, **Border**, **Outer shadow**, **Inner shadow** (all collapsed by default). Shadows now have size, **angle slider**, **opacity slider**, color and a switch **evenly** (around the whole card).
+- Status colors: only the **on** state is set there (off = normal styling). **Shadow (on)** is set with the same fields as the normal shadows (outer and inner); the CSS text field is gone, an old `card_shadow_on` in YAML keeps working. The unused "off" fields were removed (old YAML values still apply).
+- The border now follows the card radius (concentric corners). Border width empty = default border, 0 = no border.
+- **Vertical padding** works for every embedded card (also those without their own content area, such as the sensor card) and now sits next to **Name font size**.
+- **Size** simplified: scaling is now a plain zoom, the cell grows with the content. Removed: the mode **Keep the cell size** and **Vertical alignment** (they were unreliable with cards such as the sensor card with graph; use card_mod/UIX on the embedded card for fine adjustments). Old `wrapper_scale_mode` and `wrapper_valign` values in YAML are ignored.
+- The heading **Card-specific settings** is gone for the Style Card; **Size** stands on its own.
+- Style change: if the card has its own styling values, a dialog offers **Keep my values**, **Reset values**, **Save as preset and reset** or **Cancel**.
+- Fix: saved custom presets now appear in the **Style** drop-down (the list was built before the presets were loaded).
+- Fix: the editor preview no longer rebuilds the embedded card on every change (the built card is reused), and the color picker stays open.
+
 ## 0.3.1 (beta)
 
 - New: button **Paste from clipboard** in the editor. Copy any card with the Home Assistant menu, then insert it into the Style Card with one click.
+- Changed: the editor of the embedded card now opens in a window with **Save** and **Cancel** instead of being embedded below the drop-down; the button **Configure selected card** opens it again. This keeps the editor of the Style Card short, also for stack cards.
+- Fix: in the scaling mode **Keep the cell size** the scale is now measured again when the embedded card changes or renders late (for example after a Home Assistant restart, when the state first shows "unavailable"). Before, the text stayed small until the dashboard was reloaded.
+- New (YAML only): `popup_trigger` opens a popup of the HA Popup Card when an entity changes to a given value.
 
 ## 0.3.0 (beta)
 

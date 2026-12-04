@@ -34,9 +34,10 @@ Setzt **jede Karte** deines Dashboards in einen gestalteten Rahmen: Neon, Glas, 
 |---|---|
 | **Style** | Das Aussehen des Rahmens, siehe Liste unten. |
 | **Kategorie** und **Typ der eingebetteten Karte** | Die Karte, die in den Rahmen kommt. Die Kategorie-Schaltflächen (*Alle*, *Standard*, *Energie*, *Custom*) verkürzen die Liste. Das Dropdown enthält alle eingebauten Karten und jede in deinem Home Assistant installierte Custom-Karte. Deine Favoriten aus der Kartenauswahl von Home Assistant stehen zuerst (mit ★). |
-| **Karteneditor** | Unter dem Dropdown erscheint der normale Editor der gewählten Karte, die eingebettete Karte konfigurierst du also wie gewohnt. Eine Schaltfläche wechselt zwischen visuellem Editor und Code-Editor. |
-| **Styling** | Hintergrund, Rahmen (Farbe, Breite, Stil), äußerer und innerer Schatten, dazu [Statusfarben](#statusfarben). |
-| **Kartenspezifische Einstellungen** | **Vertikaler Innenabstand** der eingebetteten Karte (Standard 4 px) und die Gruppe [**Größe**](#größe-und-eigener-name). |
+| **Karteneditor** | Wählst du eine Karte, öffnet sich ein Fenster mit dem normalen Editor dieser Karte, die eingebettete Karte konfigurierst du also wie gewohnt (auch Stack-Karten mit ihren Unterkarten). Ein Knopf im Fenster wechselt zwischen visuellem Editor und Code-Editor. **Speichern** übernimmt die Karte in die Style Card, **Abbrechen** verwirft die Änderungen. Mit dem Knopf **Gewählte Karte konfigurieren** unter dem Dropdown öffnest du das Fenster erneut. |
+| **Styling** | Einklappbare Gruppen **Hintergrund**, **Namen (Farbe und Abstand)**, **Rahmen**, **Schatten außen** und **Schatten innen**, dazu [Statusfarben](#statusfarben). Farben wählst du mit dem [Farbfeld](#farbfeld). |
+| **Schriftgröße Namen** und **Innenabstand oben/unten** | Nebeneinander oben: Schriftgröße des eigenen Namens und vertikaler Innenabstand der eingebetteten Karte (Standard 4 px). |
+| **Größe** | Die Gruppe [**Größe**](#größe-und-eigener-name). |
 | **Zusätzliche Informationen** | Weitere Werte unter der Karte, siehe [Zusätzliche Informationen](#zusätzliche-informationen). |
 
 3. Speichern. Die eingebettete Karte behält alle Funktionen (Tap-Aktionen, Schieberegler, Diagramme). Ihr eigener Hintergrund wird durchsichtig gemacht, damit der Style des Rahmens durchscheint.
@@ -59,6 +60,12 @@ Kopiere eine beliebige Karte im Dashboard-Editor von Home Assistant (Kartenmenü
 | Morph (Metall) | `morph-metal` |
 | Minimal | `minimal` |
 
+### Styles und Presets
+
+- Ein **Style** ist ein eingebautes Design (Liste oben). Er steckt im Code der Karte und ist für jede Karte gleich.
+- Ein **Preset** ist ein Style plus deine eigenen Styling-Werte (Farben, Hintergrund, Rahmen, Schatten, Statusfarben, Schriftgrößen), unter einem Namen gespeichert. Presets erscheinen im Dropdown **Style** mit ★ und werden über den Knopf **Eigene Presets verwalten** verwaltet. Sie gehören zu deinem Home-Assistant-Benutzer und stehen in jeder Karte dieses Benutzers zur Verfügung; ein anderer Benutzer sieht sie nicht.
+- Wechselst du den Style einer Karte, die eigene Styling-Werte hat, fragt ein Dialog: **Meine Werte behalten**, **Werte zurücksetzen**, **Als Preset sichern und zurücksetzen** oder **Abbrechen**. Ohne eigene Werte (oder wenn sie einem gespeicherten Preset entsprechen) wird der Style ohne Rückfrage gewechselt.
+
 YAML der Karte:
 
 ```yaml
@@ -72,17 +79,19 @@ wrapped_card:
 
 Die Styling-Felder heißen `bg_color`, `border_color`, `border_width`, `border_style`, `shadow_size`, `shadow_angle`, `shadow_opacity`, `shadow_color`, `inset_size`, `inset_angle`, `inset_opacity` und `inset_color`. Weitere Beispiele stehen im Ordner `examples`.
 
+### Farbfeld
+
+Alle Farbfelder im Bereich Styling funktionieren gleich: Chips mit Theme-Farben (Primär, Akzent, Erfolg, Warnung, Fehler, Text, Karte), ein Farbwähler mit Deckkraft und ein Textmodus für beliebige CSS-Farben oder Theme-Variablen. Hintergrund, Karte (an) und der Status-Hintergrund bieten zusätzlich **Farbverläufe** (linear oder radial, mit Transparenz, mit einigen Vorlagen). Der Wert wird als normales CSS gespeichert (Hex, `rgba()`, `var(--...)`, `linear-gradient(...)`), von Hand geschriebenes YAML funktioniert also weiter. Schatten bestehen aus Größe, Winkel, Deckkraft-Regler und Farbe; der Schalter **gleichmäßig** legt den Schatten rundherum um die ganze Karte.
+
 ## Größe und eigener Name
 
-Unter **Kartenspezifische Einstellungen → Größe** kannst du die eingebettete Karte skalieren, zum Beispiel um eine große Zahl in einer kleinen Kachel zu zeigen. Unter **Name (optional)** (oben im Editor) fügst du einen eigenen Namen über der eingebetteten Karte hinzu.
+In der Gruppe **Größe** kannst du die eingebettete Karte skalieren, zum Beispiel um eine große Zahl in einer kleinen Kachel zu zeigen. Unter **Name (optional)** (oben im Editor) fügst du einen eigenen Namen über der eingebetteten Karte hinzu.
 
 | Feld | YAML | Bedeutung |
 |---|---|---|
-| **Skalierung (%)** | `wrapper_scale` | 30–800, Standard 100. |
-| **Skalierung wirkt auf** | `wrapper_scale_mode` | `layout` (Standard): Die Zelle wächst mit dem Inhalt und braucht mehr Zeilen. `fixed`: Die Zelle behält die im Layout-Tab eingestellte Größe; der sichtbare Text wird mittig im Bereich unter dem Namen vergrößert, höchstens so weit, wie er hineinpasst. Der Wert ist eine Obergrenze; das Feldlabel zeigt den wirksamen Wert. |
+| **Skalierung (%)** | `wrapper_scale` | 30–800, Standard 100. Der Inhalt wird vergrößert (Zoom) und die Zelle wächst mit (sie braucht mehr Zeilen). Feinabstimmungen der eingebetteten Karte selbst sind mit card_mod/UIX an dieser Karte möglich. |
 | **Seitenverhältnis** | `wrapper_aspect` | `auto`, `1 / 1`, `4 / 3`, `3 / 2`, `16 / 9`, `2 / 1`. |
 | **Maximale Breite / Mindesthöhe** | `wrapper_max_width`, `wrapper_min_height` | In px, 0 = aus. |
-| **Vertikale Ausrichtung** | `wrapper_valign` | `top`, `center`, `bottom` (bei fester Höhe). |
 | **Name** | `name`, `name_align`, `title_font_size`, `title_color`, `name_gap` | Eigener Name über der Karte (Ausrichtung `left`/`center`/`right`, Größe in px, Abstand darunter in px, Standard 8). Der Name wird nicht mitskaliert. |
 
 Für unterschiedliche Größen von Name und Status blendest du den Namen in der eingebetteten Karte aus und nutzt den eigenen Namen der Style Card.
@@ -93,8 +102,7 @@ card_style: morph-metal
 name: Innentemperatur
 name_align: center
 title_font_size: 16
-wrapper_scale: 400
-wrapper_scale_mode: fixed
+wrapper_scale: 150
 wrapped_card:
   type: tile
   entity: sensor.innentemperatur
@@ -106,7 +114,7 @@ grid_options:
 
 ## Statusfarben
 
-In der Gruppe **Statusfarben** (innerhalb von **Styling**) kann sich der Rahmen mit dem Zustand einer Entität ändern: Hintergrund, Rahmen und Schatten für **an** und **aus**. Den Status liefert das Feld **Status-Entität**; ist es leer, wird die `entity` der eingebetteten Karte genommen (eine Karte ohne Entität hat keinen Status). „An“ gilt für jeden Zustand außer off, closed, idle, standby, paused, locked, away, unavailable und unknown. Die Statusfarbe hat Vorrang vor der normalen Farbe.
+In der Gruppe **Statusfarben** (innerhalb von **Styling**) kann sich der Rahmen mit dem Zustand einer Entität ändern: Hintergrund, Rahmen und Schatten für **an**. Der Zustand **aus** ist einfach das normale Styling, deshalb gibt es keine eigenen „aus“-Felder. Den Status liefert das Feld **Status-Entität**; ist es leer, wird die `entity` der eingebetteten Karte genommen (eine Karte ohne Entität hat keinen Status). „An“ gilt für jeden Zustand außer off, closed, idle, standby, paused, locked, away, unavailable und unknown. Die Statusfarbe hat Vorrang vor der normalen Farbe. Der Schatten (an) wird wie die normalen Schatten eingestellt (Gruppen **Schatten außen (an)** und **Schatten innen (an)**: gleichmäßig, Größe, Winkel, Deckkraft, Farbe); nur die Teile, die du einstellst, ersetzen den normalen Schatten. Ein früher im YAML geschriebenes `card_shadow_on` (CSS-Text) funktioniert weiter.
 
 ```yaml
 type: custom:ha-style-card
@@ -115,7 +123,9 @@ status_entity: light.wohnzimmer     # optional
 card_color_on: "#2a2410"
 card_color_off: "#161a22"
 border_color_on: "#ffb300"
-card_shadow_on: "0 0 14px #ffb30088"
+on_shadow_size: 14
+on_shadow_color: "#ffb300"
+on_shadow_opacity: 50
 wrapped_card:
   type: tile
   entity: light.wohnzimmer
@@ -138,6 +148,37 @@ detail_entities:
   - entity: sensor.energie_gesamt
     value_mode: change      # current (Standard) | change | mean | min | max
 ```
+
+## Popup automatisch öffnen
+
+Zusammen mit der [HA Popup Card](https://github.com/Schwippser/ha-popup-card) kann die Style Card ein Popup öffnen, wenn eine Entität auf einen Wert wechselt, zum Beispiel wenn es klingelt. Das stellst du im YAML der Karte ein (einen visuellen Editor dafür gibt es nicht):
+
+```yaml
+type: custom:ha-style-card
+wrapped_card:
+  type: tile
+  entity: binary_sensor.tuerklingel
+popup_trigger:
+  entity: binary_sensor.tuerklingel
+  state: "on"
+  section: Türklingel
+  auto_close: 30
+```
+
+| Option | Bedeutung |
+|---|---|
+| `entity` | Entität, die überwacht wird. |
+| `attribute` | Optional: dieses Attribut statt des Status überwachen. |
+| `state` | Wert, der das Popup öffnet; ohne Angabe löst jede Änderung aus. |
+| `section` | Name des Abschnitts im Popup-Dashboard (erforderlich). |
+| `card` | Optional: nur diese Karte des Abschnitts (Nummer oder Name). |
+| `popup_title` | Optional: eigener Popup-Titel. |
+| `hide_title` | Optional: Titel ausblenden. |
+| `dashboard` | Optional: Popup-Dashboard (Standard: das der HA Popup Card). |
+| `width` | Optional: Breite des Popups. |
+| `auto_close` | Optional: Popup nach so vielen Sekunden schließen. |
+
+Das Popup öffnet sich nur bei einer Änderung, nicht beim Laden der Seite und nicht in der Kartenvorschau des Editors.
 
 ## Tipps für andere Karten
 

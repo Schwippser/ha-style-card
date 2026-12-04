@@ -34,9 +34,10 @@ Puts **any card** of your dashboard into a styled frame: Neon, glass, neumorphis
 |---|---|
 | **Style** | The look of the frame, see the list below. |
 | **Category** and **Wrapped card type** | Choose the card to put into the frame. The category buttons (*All*, *Standard*, *Energy*, *Custom*) shorten the list. The drop-down contains all built-in cards and every custom card installed in your Home Assistant. Your favorites from the Home Assistant card picker are listed first (marked with ★). |
-| **Card editor** | Below the drop-down the normal editor of the chosen card appears, so you configure the embedded card as usual. A button switches between the visual editor and the code editor. |
-| **Styling** | Background, border (color, width, style), outer shadow and inner shadow, plus [status colors](#status-colors). |
-| **Card-specific settings** | **Vertical padding** of the embedded card (default 4 px) and the group [**Size**](#size-and-own-name). |
+| **Card editor** | When you choose a card, a window opens with the normal editor of that card, so you configure the embedded card as usual (also stack cards with their inner cards). A button in the window switches between the visual editor and the code editor. **Save** applies the card to the Style Card, **Cancel** discards the changes. Use the button **Configure selected card** below the drop-down to open the window again. |
+| **Styling** | Collapsible groups **Background**, **Name (color and spacing)**, **Border**, **Outer shadow** and **Inner shadow**, plus [status colors](#status-colors). Colors are chosen with the [color field](#color-field). |
+| **Name font size** and **Vertical padding** | Next to each other at the top: font size of the own name and the vertical padding of the embedded card (default 4 px). |
+| **Size** | The group [**Size**](#size-and-own-name). |
 | **Extra information** | Additional values shown below the card, see [Extra information](#extra-information). |
 
 3. Save. The embedded card keeps all its functions (tap actions, sliders, graphs). Its own background is made transparent, so the style of the frame shows through.
@@ -59,6 +60,12 @@ Copy any card in the Home Assistant dashboard editor (card menu → **Copy**). I
 | Morph (metal) | `morph-metal` |
 | Minimal | `minimal` |
 
+### Styles and presets
+
+- A **style** is a built-in design (the list above). It is part of the card code and the same for every card.
+- A **preset** is a style plus your own styling values (colors, background, border, shadows, status colors, font sizes), saved under a name. Presets appear in the **Style** drop-down with a ★ and are managed with the button **Manage custom presets**. They are stored for your Home Assistant user and are available in every card of that user; another user does not see them.
+- If you change the style of a card that has its own styling values, a dialog asks: **Keep my values**, **Reset values**, **Save as preset and reset** or **Cancel**. Without own values (or if they equal a saved preset) the style is changed without a question.
+
 YAML of the card:
 
 ```yaml
@@ -72,17 +79,19 @@ wrapped_card:
 
 The styling fields are `bg_color`, `border_color`, `border_width`, `border_style`, `shadow_size`, `shadow_angle`, `shadow_opacity`, `shadow_color`, `inset_size`, `inset_angle`, `inset_opacity` and `inset_color`. More examples are in the folder `examples`.
 
+### Color field
+
+All color fields of the Styling area work the same way: theme color chips (Primary, Accent, Success, Warning, Error, Text, Card), a color picker with opacity, and a text mode for any CSS color or theme variable. Background, card (on) and the status background also offer **gradients** (linear or radial, with transparency, with a few presets). The value is stored as plain CSS (hex, `rgba()`, `var(--...)`, `linear-gradient(...)`), so YAML written by hand keeps working. Shadows use a size, an angle, an opacity slider and a color; the switch **evenly** puts the shadow around the whole card.
+
 ## Size and own name
 
-In **Card-specific settings → Size** you can scale the embedded card, for example to show a large number in a small tile. Under **Name (optional)** (top of the editor) you can add an own name above the embedded card.
+In the group **Size** you can scale the embedded card, for example to show a large number in a small tile. Under **Name (optional)** (top of the editor) you can add an own name above the embedded card.
 
 | Field | YAML | Meaning |
 |---|---|---|
-| **Scale (%)** | `wrapper_scale` | 30–800, default 100. |
-| **Scaling** | `wrapper_scale_mode` | `layout` (default): the cell grows with the content and needs more rows. `fixed`: the cell keeps the size set in the layout tab; the visible text is enlarged in the middle of the area below the name, at most as far as it fits. The value is an upper limit; the field label shows the effective value. |
+| **Scale (%)** | `wrapper_scale` | 30–800, default 100. The content is zoomed and the cell grows with it (it needs more rows). Fine adjustments of the embedded card itself are possible with card_mod/UIX on that card. |
 | **Aspect ratio** | `wrapper_aspect` | `auto`, `1 / 1`, `4 / 3`, `3 / 2`, `16 / 9`, `2 / 1`. |
 | **Maximum width / Minimum height** | `wrapper_max_width`, `wrapper_min_height` | In px, 0 = off. |
-| **Vertical alignment** | `wrapper_valign` | `top`, `center`, `bottom` (with a fixed height). |
 | **Name** | `name`, `name_align`, `title_font_size`, `title_color`, `name_gap` | Own name above the card (alignment `left`/`center`/`right`, size in px, space below in px, default 8). The name is not scaled. |
 
 To get different sizes for name and state, hide the name inside the embedded card and use the own name of the Style Card.
@@ -93,8 +102,7 @@ card_style: morph-metal
 name: Indoor temperature
 name_align: center
 title_font_size: 16
-wrapper_scale: 400
-wrapper_scale_mode: fixed
+wrapper_scale: 150
 wrapped_card:
   type: tile
   entity: sensor.indoor_temperature
@@ -106,7 +114,7 @@ grid_options:
 
 ## Status colors
 
-In the group **Status colors** (inside **Styling**) the frame can change with the state of an entity: background, border and shadow for **on** and **off**. The status comes from the field **Status entity**; if it is empty, the `entity` of the embedded card is used (a card without an entity has no status). "On" means every state except off, closed, idle, standby, paused, locked, away, unavailable and unknown. The status color takes precedence over the normal color.
+In the group **Status colors** (inside **Styling**) the frame can change with the state of an entity: background, border and shadow for **on**. The **off** state is simply the normal styling, so there are no extra "off" fields. The status comes from the field **Status entity**; if it is empty, the `entity` of the embedded card is used (a card without an entity has no status). "On" means every state except off, closed, idle, standby, paused, locked, away, unavailable and unknown. The status color takes precedence over the normal color. The shadow (on) is set like the normal shadows (groups **Outer shadow (on)** and **Inner shadow (on)**: evenly, size, angle, opacity, color); only the parts you set replace the normal shadow. A `card_shadow_on` (CSS text) written in YAML earlier still works.
 
 ```yaml
 type: custom:ha-style-card
@@ -115,7 +123,9 @@ status_entity: light.living_room    # optional
 card_color_on: "#2a2410"
 card_color_off: "#161a22"
 border_color_on: "#ffb300"
-card_shadow_on: "0 0 14px #ffb30088"
+on_shadow_size: 14
+on_shadow_color: "#ffb300"
+on_shadow_opacity: 50
 wrapped_card:
   type: tile
   entity: light.living_room
@@ -138,6 +148,37 @@ detail_entities:
   - entity: sensor.energy_total
     value_mode: change      # current (default) | change | mean | min | max
 ```
+
+## Open a popup automatically
+
+Together with the [HA Popup Card](https://github.com/Schwippser/ha-popup-card) the Style Card can open a popup when an entity changes to a value, for example when a doorbell rings. Set it in the YAML of the card (there is no visual editor for it):
+
+```yaml
+type: custom:ha-style-card
+wrapped_card:
+  type: tile
+  entity: binary_sensor.doorbell
+popup_trigger:
+  entity: binary_sensor.doorbell
+  state: "on"
+  section: Doorbell
+  auto_close: 30
+```
+
+| Option | Meaning |
+|---|---|
+| `entity` | Entity to watch. |
+| `attribute` | Optional: watch this attribute instead of the state. |
+| `state` | Value that opens the popup; without it every change does. |
+| `section` | Name of the section in the popup dashboard (required). |
+| `card` | Optional: only this card of the section (number or name). |
+| `popup_title` | Optional: own popup title. |
+| `hide_title` | Optional: hide the title. |
+| `dashboard` | Optional: popup dashboard (default: the one of the HA Popup Card). |
+| `width` | Optional: popup width. |
+| `auto_close` | Optional: close the popup after this many seconds. |
+
+The popup opens only on a change, not when the page loads, and not in the card preview of the editor.
 
 ## Tips for other cards
 

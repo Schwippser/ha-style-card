@@ -8,7 +8,7 @@
   const query = (scriptUrl.match(/\?[^#]*/) || [""])[0];
   const state = { dict: null, requested: undefined, cache: {}, listeners: new Set(), seen: new WeakSet() };
   const normalize = (value) => String(value || "en").toLowerCase().replace("_", "-");
-  const EMBED = {de: {"\"{name}\" will be deleted. Cards that already use it keep their values.": "„{name}“ wird gelöscht. Karten, die es schon verwenden, behalten ihre Werte.", "Accent color when heating (hex, RGB or theme variable)": "Akzentfarbe beim Heizen (Hex, RGB oder Theme-Variable)", "Active": "Aktiv", "Active clients": "Clients aktiv", "Add extra value": "Zusatzwert hinzufügen", "Additional entities (optional)": "Zusätzliche Entitäten (optional)", "Air humidity": "Luftfeuchte", "Alignment": "Ausrichtung", "Apply": "Anwenden", "Attribute (optional)": "Attribut (optional)", "Attribute instead of state": "Attribut anstelle des Zustands", "Average": "Durchschnitt", "Back": "Zurück", "Background (color or gradient)": "Hintergrund (Farbe oder Verlauf)", "Background (off)": "Hintergrund (aus)", "Background (on)": "Hintergrund (an)", "Bar": "Bar · Balken", "Bar thickness in px (optional)": "Balkendicke in px (optional)", "Border color": "Rahmenfarbe", "Border style": "Rahmenart", "Border width (px)": "Rahmenstärke (px)", "Bottom": "Unten", "Brightness": "Helligkeit", "Cancel": "Abbrechen", "Capacity": "Kapazität", "Card (off)": "Karte (aus)", "Card (on)": "Karte (an)", "Card type": "Kartentyp", "Card-specific settings": "Kartenspezifische Einstellungen", "Center": "Mitte", "Centered": "Mittig", "Charging": "Lädt", "Charging power": "Ladeleistung", "Climate": "Climate · Klima", "Clock": "Clock · Uhr", "Close": "Schließen", "Color": "Farbe", "Color ": "Farbe ", "Color picker colors (5 colors, e.g. #ff3b30, #ffb347, var(--primary-color), #4cd964, #4f9cff)": "Farben der Farbauswahl (5 Farben, z. B. #ff3b30, #ffb347, var(--primary-color), #4cd964, #4f9cff)", "Color temperature": "Farbtemperatur", "Compact": "Kompakt", "Control button size (px, default 44)": "Größe Bedienknöpfe (px, Standard 44)", "Current": "Aktuell", "Current ": "Aktuell ", "Custom presets": "Eigene Presets", "Cycles": "Zyklen", "Dashed": "Gestrichelt", "Date and time format (e.g. dd. MMMM or hh:mm)": "Datums- und Uhrzeitformat (z. B. dd. MMMM oder hh:mm)", "Date font size": "Schriftgröße Datum", "Delete": "Löschen", "Delete preset?": "Preset löschen?", "Discard": "Verwerfen", "Domains on blocklist": "Domains auf Blockliste", "Dotted": "Gepunktet", "Double": "Doppelt", "Drag to reorder": "Zum Sortieren ziehen", "E": "O", "ENE": "ONO", "ESE": "OSO", "Edit": "Bearbeiten", "Edit extra value": "Zusatzwert bearbeiten", "Effect": "Effekt", "Elapsed": "Verstrichen", "Energy": "Energie", "Energy Power Flow": "Energy Power Flow (Energiefluss)", "Energy Values": "Energy Values · Energiewerte", "Entities (one bar per entity)": "Entitäten (ein Balken pro Entität)", "Entities for the history": "Entitäten für den Verlauf", "Entity": "Entität", "Entity as data source": "Entität als Datenquelle", "Entity as data source (optional)": "Entität als Datenquelle (optional)", "Entity state": "Entitätszustand", "Extra information": "Zusatzinformationen", "Extra information font size": "Schriftgröße Zusatzinformationen", "Extra values (entities)": "Zusatzwerte (Entitäten)", "Fan": "Lüfter", "Flat (dark blue/orange)": "Flat (dunkelblau/orange)", "Font color (off)": "Schriftfarbe (aus)", "Font color (on)": "Schriftfarbe (an)", "Forecast font size (px)": "Schriftgröße Vorhersage (px)", "Forecast icon color (hex, RGB, color name or theme variable)": "Iconfarbe Vorhersage (Hex, RGB, Farbname oder Theme-Variable)", "Forecast icon size (px)": "Icongröße Vorhersage (px)", "Forwarded": "Weitergeleitet", "From cache": "Aus Cache", "Gauge": "Gauge · Rundanzeige", "Gauge width (px)": "Gaugebreite (px)", "Graph": "Graph · Verlauf", "Grid": "Raster", "Groove": "Rille", "Hide extra information": "Zusatzinformation ausblenden", "Hide icon": "Icon ausblenden", "Hide name": "Name ausblenden", "Hide names": "Namen ausblenden", "Home": "Haus", "Home Assistant theme": "Home-Assistant-Theme", "Humidity": "Feuchte", "Icon (optional, e.g. mdi:lightbulb)": "Symbol (optional, z. B. mdi:lightbulb)", "Icon color": "Farbe Icon", "Icon size (px)": "Icongröße (px)", "Inner shadow (angle)": "Schatten innen (Winkel)", "Inner shadow (color)": "Schatten innen (Farbe)", "Inner shadow (opacity)": "Schatten innen (Deckkraft)", "Inner shadow (size)": "Schatten innen (Größe)", "Last cycle": "Letzter Zyklus", "Last cycle cost": "Kosten letzter Zyklus", "Last cycle energy": "Energie letzter Zyklus", "Layout": "Darstellung", "Left": "Links", "Light": "Light · Licht", "Line": "Linie", "Line width (px)": "Linienstärke (px)", "List": "Liste", "Maintenance": "Wartung", "Manage custom presets": "Eigene Presets verwalten", "Marquee": "Laufschrift", "Marquee for long names": "Laufschrift bei langen Namen", "Maximum value": "Maximalwert", "Mediaplayer": "Mediaplayer · Medienplayer", "Minimal": "Minimal", "Minimum value": "Minimalwert", "Mode": "Modus", "Morph (glass)": "Morph (Glas)", "Morph (metal)": "Morph (Metall)", "Morph (neo dark)": "Morph (Neo-dunkel)", "Morph (neo light)": "Morph (Neo-hell)", "Music": "Musik", "My preset": "Mein Preset", "NE": "NO", "NNE": "NNO", "Name": "Name", "Name color": "Farbe Name", "Name font size (px)": "Schriftgröße Namen (px)", "Neon (Flow)": "Neon (Flow)", "No border": "Kein Rahmen", "No presets saved yet.": "Noch keine Presets gespeichert.", "Number of LED segments": "Anzahl LED-Segmente", "Off": "Aus", "Order (drag the handle)": "Reihenfolge (am Griff ziehen)", "Outer shadow (angle)": "Schatten außen (Winkel)", "Outer shadow (color)": "Schatten außen (Farbe)", "Outer shadow (opacity)": "Schatten außen (Deckkraft)", "Outer shadow (size)": "Schatten außen (Größe)", "Override background (optional, CSS color or gradient)": "Hintergrund überschreiben (optional, CSS-Farbe oder Verlauf)", "Panel": "Panel", "Play": "Abspielen", "Popup": "Popup", "Power": "Leistung", "Pressure": "Druck", "Profile": "Profil", "Projected energy": "Projizierte Energie", "Recommendations": "Empfehlungen", "Remaining": "Restzeit", "Remaining ": "Restzeit ", "Remaining runtime": "Restlaufzeit", "Remaining time": "Restzeit", "Remove": "Entfernen", "Rename": "Umbenennen", "Rename preset": "Preset umbenennen", "Ridge": "Kante", "Right": "Rechts", "SE": "SO", "SSE": "SSO", "Save": "Speichern", "Save current styling …": "Aktuelles Styling speichern …", "Save preset": "Preset speichern", "Save preset?": "Preset speichern?", "Saves this card's styling as a new preset.": "Speichert das Styling dieser Karte als neues Preset.", "Shadow (off)": "Schatten (aus)", "Shadow (off) – CSS or theme variable": "Schatten (aus) – CSS oder Theme-Variable", "Shadow (on)": "Schatten (an)", "Shadow (on) – CSS or theme variable": "Schatten (an) – CSS oder Theme-Variable", "Show": "Anzeigen", "Show border": "Rahmen anzeigen", "Size": "Größe", "Solid": "Durchgezogen", "Source": "Quelle", "State": "State · Zustand", "State color": "Farbe State", "Status colors": "Status-Farben", "Status font size (px)": "Schriftgröße Status (px)", "Stored for your HA user, available in every card. A preset contains colors, background, border, shadow, status colors, font and icon sizes and the style.": "Gespeichert für deinen HA-Benutzer, in jeder Karte verfügbar. Ein Preset enthält Farben, Hintergrund, Rahmen, Schatten, Status-Farben, Schrift- und Icongrößen und den Style.", "Switch": "Switch · Schalter", "The styling values of this card will be reset so the selected style takes full effect. Save as a custom preset first?": "Die Styling-Werte dieser Karte werden zurückgesetzt, damit der gewählte Style wieder rein wirkt. Vorher als eigenes Preset speichern?", "Icon (optional)": "Icon (optional)", "Name (optional)": "Name (optional)", "Time font size": "Schriftgröße Uhrzeit", "Title": "Titel", "Title (optional)": "Titel (optional)", "Top": "Oben", "Total clients": "Clients gesamt", "Total duration": "Gesamtdauer", "Total energy": "Energie gesamt", "UV index": "UV-Index", "Unique domains": "Eindeutige Domains", "Unit": "Einheit", "Vertical": "Vertikal", "Volume": "Lautstärke", "Weather Warning": "Wetter-Warnung", "from": "ab", "pp": "%-Pkt.", "BirdNET": "BirdNET", "Date and time": "Datum & Zeit", "Last": "Zuletzt", "Style wrapper (other cards)": "Style-Hülle (andere Karten)", "No wrapped card configured.": "Keine Karte eingebettet.", "Card could not be created:": "Karte konnte nicht erstellt werden:", "Vertical padding of the wrapped card (px, default 4)": "Vertikaler Innenabstand der eingebetteten Karte (px, Standard 4)", "Dial": "Rad", "Period": "Zeitraum", "Updates": "Updates", "Only these entities (optional, replaces the selection above)": "Nur diese Entitäten (optional, ersetzt die Auswahl oben)", "Show updates from": "Updates anzeigen von", "Marketplace": "Marketplace", "Supervisor": "Supervisor", "Home Assistant Supervisor (apps)": "Home Assistant Supervisor (Apps)", "Exclude update entities": "Update-Entitäten ausschließen", "Show versions": "Versionen anzeigen", "Also show up-to-date entries": "Auch aktuelle Einträge anzeigen", "Supervisor color (optional)": "Farbe Supervisor (optional)", "Marketplace color (optional)": "Farbe Marketplace (optional)", "Sum": "Summe", "Change": "Änderung", "Minimum": "Minimum", "Maximum": "Maximum", "Hour": "Stunde", "Value": "Wert", "Current value": "Aktueller Wert", "Change in selected period": "Änderung im gewählten Zeitraum", "Average in selected period": "Mittelwert im gewählten Zeitraum", "Minimum in selected period": "Minimum im gewählten Zeitraum", "Maximum in selected period": "Maximum im gewählten Zeitraum", "Status entity (default: entity of the wrapped card)": "Status-Entität (Standard: Entität der eingebetteten Karte)", "Border (on)": "Rahmen (an)", "Border (off)": "Rahmen (aus)", "Font size of the extra information (px)": "Schriftgröße der Zusatzinformationen (px)", "Chip color (optional, e.g. #00e5ff)": "Farbe der Chips (optional, z. B. #00e5ff)", "Wrapped card type": "Typ der eingebetteten Karte", "custom": "Custom", "Show code editor": "Code-Editor anzeigen", "Show visual editor": "Visuellen Editor anzeigen", "All": "Alle", "Standard": "Standard", "Custom": "Custom", "effective": "wirksam", "Scaling": "Skalierung wirkt auf", "Enlarge the cell": "Zelle mitvergrößern", "Keep the cell size": "Zellengröße beibehalten (Inhalt mittig vergrößern)", "Name alignment": "Ausrichtung des Namens", "Space below the name (px, default 8)": "Abstand unter dem Namen (px, Standard 8)", "Scale (%, default 100)": "Skalierung (%, Standard 100)", "Aspect ratio": "Seitenverhältnis", "Maximum width (px, 0 = unlimited)": "Maximale Breite (px, 0 = unbegrenzt)", "Minimum height (px, 0 = automatic)": "Mindesthöhe (px, 0 = automatisch)", "Vertical alignment (with fixed height)": "Vertikale Ausrichtung (bei fester Höhe)", "Auto": "Auto", "Paste from clipboard": "Aus Zwischenablage einfügen"}};
+  const EMBED = {de: {"Primary": "Primär", "Accent": "Akzent", "Success": "Erfolg", "Warning": "Warnung", "Error": "Fehler", "Text": "Text", "Card": "Karte", "Custom": "Eigene", "Custom color": "Eigene Farbe", "Opacity": "Deckkraft", "Style default": "(Standard des Styles)", "Color": "Farbe", "Position": "Position", "Remove stop": "Stopp entfernen", "Ocean": "Ozean", "Sunset": "Sonnenuntergang", "Glass": "Glas", "Metal": "Metall", "Type": "Art", "Linear": "Linear", "Radial": "Kreisförmig", "Direction": "Richtung", "Add color stop": "Farbstopp hinzufügen", "CSS color, theme variable or gradient": "CSS-Farbe, Theme-Variable oder Verlauf", "Solid": "Einfarbig", "Gradient": "Verlauf", "Text mode": "Textmodus", "Reset to style default": "Auf Style-Standard zurücksetzen", "Configure selected card": "Gewählte Karte konfigurieren", "Configure card": "Karte konfigurieren", "\"{name}\" will be deleted. Cards that already use it keep their values.": "„{name}“ wird gelöscht. Karten, die es schon verwenden, behalten ihre Werte.", "Accent color when heating (hex, RGB or theme variable)": "Akzentfarbe beim Heizen (Hex, RGB oder Theme-Variable)", "Active": "Aktiv", "Active clients": "Clients aktiv", "Add extra value": "Zusatzwert hinzufügen", "Additional entities (optional)": "Zusätzliche Entitäten (optional)", "Air humidity": "Luftfeuchte", "Alignment": "Ausrichtung", "Apply": "Anwenden", "Attribute (optional)": "Attribut (optional)", "Attribute instead of state": "Attribut anstelle des Zustands", "Average": "Durchschnitt", "Back": "Zurück", "Background (color or gradient)": "Hintergrund (Farbe oder Verlauf)", "Background (off)": "Hintergrund (aus)", "Background (on)": "Hintergrund (an)", "Bar": "Bar · Balken", "Bar thickness in px (optional)": "Balkendicke in px (optional)", "Border color": "Rahmenfarbe", "Border style": "Rahmenart", "Border width (px)": "Rahmenstärke (px)", "Border": "Rahmen", "Change style": "Style wechseln", "This card has its own styling values (colors, border, shadow …). Keep them with the new style, or reset them so the new style takes full effect? To keep a copy, enter a name and save them as a preset first.": "Diese Karte hat eigene Styling-Werte (Farben, Rahmen, Schatten …). Sollen sie beim neuen Style erhalten bleiben oder zurückgesetzt werden, damit der neue Style voll wirkt? Für eine Sicherung gib einen Namen ein und sichere sie zuerst als Preset.", "Keep my values": "Meine Werte behalten", "Reset values": "Werte zurücksetzen", "Save as preset and reset": "Als Preset sichern und zurücksetzen", "Outer shadow (on)": "Schatten außen (an)", "Inner shadow (on)": "Schatten innen (an)", "Background": "Hintergrund", "Name (color and spacing)": "Namen (Farbe und Abstand)", "Applies only to the name of this Style Card, not to the name inside the embedded card.": "Gilt nur für den Namen der Style-Karte, nicht für den Namen innerhalb der eingebetteten Karte.", "Outer shadow: evenly around the card": "Schatten außen: gleichmäßig um die Karte", "Inner shadow: evenly inside the card": "Schatten innen: gleichmäßig in der Karte", "Outer shadow (angle, not used when even)": "Schatten außen (Winkel, bei gleichmäßig ohne Wirkung)", "Inner shadow (angle, not used when even)": "Schatten innen (Winkel, bei gleichmäßig ohne Wirkung)", "Outer shadow": "Schatten außen", "Inner shadow": "Schatten innen", "Border width (px, empty = default, 0 = none)": "Rahmenstärke (px, leer = Standard, 0 = kein Rahmen)", "Bottom": "Unten", "Brightness": "Helligkeit", "Cancel": "Abbrechen", "Capacity": "Kapazität", "Card (off)": "Karte (aus)", "Card (on)": "Karte (an)", "Card type": "Kartentyp", "Card-specific settings": "Kartenspezifische Einstellungen", "Center": "Mitte", "Centered": "Mittig", "Charging": "Lädt", "Charging power": "Ladeleistung", "Climate": "Climate · Klima", "Clock": "Clock · Uhr", "Close": "Schließen", "Color": "Farbe", "Color ": "Farbe ", "Color picker colors (5 colors, e.g. #ff3b30, #ffb347, var(--primary-color), #4cd964, #4f9cff)": "Farben der Farbauswahl (5 Farben, z. B. #ff3b30, #ffb347, var(--primary-color), #4cd964, #4f9cff)", "Color temperature": "Farbtemperatur", "Compact": "Kompakt", "Control button size (px, default 44)": "Größe Bedienknöpfe (px, Standard 44)", "Current": "Aktuell", "Current ": "Aktuell ", "Custom presets": "Eigene Presets", "Cycles": "Zyklen", "Dashed": "Gestrichelt", "Date and time format (e.g. dd. MMMM or hh:mm)": "Datums- und Uhrzeitformat (z. B. dd. MMMM oder hh:mm)", "Date font size": "Schriftgröße Datum", "Delete": "Löschen", "Delete preset?": "Preset löschen?", "Discard": "Verwerfen", "Domains on blocklist": "Domains auf Blockliste", "Dotted": "Gepunktet", "Double": "Doppelt", "Drag to reorder": "Zum Sortieren ziehen", "E": "O", "ENE": "ONO", "ESE": "OSO", "Edit": "Bearbeiten", "Edit extra value": "Zusatzwert bearbeiten", "Effect": "Effekt", "Elapsed": "Verstrichen", "Energy": "Energie", "Energy Power Flow": "Energy Power Flow (Energiefluss)", "Energy Values": "Energy Values · Energiewerte", "Entities (one bar per entity)": "Entitäten (ein Balken pro Entität)", "Entities for the history": "Entitäten für den Verlauf", "Entity": "Entität", "Entity as data source": "Entität als Datenquelle", "Entity as data source (optional)": "Entität als Datenquelle (optional)", "Entity state": "Entitätszustand", "Extra information": "Zusatzinformationen", "Extra information font size": "Schriftgröße Zusatzinformationen", "Extra values (entities)": "Zusatzwerte (Entitäten)", "Fan": "Lüfter", "Flat (dark blue/orange)": "Flat (dunkelblau/orange)", "Font color (off)": "Schriftfarbe (aus)", "Font color (on)": "Schriftfarbe (an)", "Forecast font size (px)": "Schriftgröße Vorhersage (px)", "Forecast icon color (hex, RGB, color name or theme variable)": "Iconfarbe Vorhersage (Hex, RGB, Farbname oder Theme-Variable)", "Forecast icon size (px)": "Icongröße Vorhersage (px)", "Forwarded": "Weitergeleitet", "From cache": "Aus Cache", "Gauge": "Gauge · Rundanzeige", "Gauge width (px)": "Gaugebreite (px)", "Graph": "Graph · Verlauf", "Grid": "Raster", "Groove": "Rille", "Hide extra information": "Zusatzinformation ausblenden", "Hide icon": "Icon ausblenden", "Hide name": "Name ausblenden", "Hide names": "Namen ausblenden", "Home": "Haus", "Home Assistant theme": "Home-Assistant-Theme", "Humidity": "Feuchte", "Icon (optional, e.g. mdi:lightbulb)": "Symbol (optional, z. B. mdi:lightbulb)", "Icon color": "Farbe Icon", "Icon size (px)": "Icongröße (px)", "Inner shadow (angle)": "Schatten innen (Winkel)", "Inner shadow (color)": "Schatten innen (Farbe)", "Inner shadow (opacity)": "Schatten innen (Deckkraft)", "Inner shadow (size)": "Schatten innen (Größe)", "Last cycle": "Letzter Zyklus", "Last cycle cost": "Kosten letzter Zyklus", "Last cycle energy": "Energie letzter Zyklus", "Layout": "Darstellung", "Left": "Links", "Light": "Light · Licht", "Line": "Linie", "Line width (px)": "Linienstärke (px)", "List": "Liste", "Maintenance": "Wartung", "Manage custom presets": "Eigene Presets verwalten", "Marquee": "Laufschrift", "Marquee for long names": "Laufschrift bei langen Namen", "Maximum value": "Maximalwert", "Mediaplayer": "Mediaplayer · Medienplayer", "Minimal": "Minimal", "Minimum value": "Minimalwert", "Mode": "Modus", "Morph (glass)": "Morph (Glas)", "Morph (metal)": "Morph (Metall)", "Morph (neo dark)": "Morph (Neo-dunkel)", "Morph (neo light)": "Morph (Neo-hell)", "Music": "Musik", "My preset": "Mein Preset", "NE": "NO", "NNE": "NNO", "Name": "Name", "Name color": "Farbe Name", "Name font size (px)": "Schriftgröße Namen (px)", "Neon (Flow)": "Neon (Flow)", "No border": "Kein Rahmen", "No presets saved yet.": "Noch keine Presets gespeichert.", "Number of LED segments": "Anzahl LED-Segmente", "Off": "Aus", "Order (drag the handle)": "Reihenfolge (am Griff ziehen)", "Outer shadow (angle)": "Schatten außen (Winkel)", "Outer shadow (color)": "Schatten außen (Farbe)", "Outer shadow (opacity)": "Schatten außen (Deckkraft)", "Outer shadow (size)": "Schatten außen (Größe)", "Override background (optional, CSS color or gradient)": "Hintergrund überschreiben (optional, CSS-Farbe oder Verlauf)", "Panel": "Panel", "Play": "Abspielen", "Popup": "Popup", "Power": "Leistung", "Pressure": "Druck", "Profile": "Profil", "Projected energy": "Projizierte Energie", "Ready": "Bereit", "Recommendations": "Empfehlungen", "Remaining": "Restzeit", "Remaining ": "Restzeit ", "Remaining runtime": "Restlaufzeit", "Remaining time": "Restzeit", "Remove": "Entfernen", "Rename": "Umbenennen", "Rename preset": "Preset umbenennen", "Ridge": "Kante", "Right": "Rechts", "SE": "SO", "SSE": "SSO", "Save": "Speichern", "Save current styling …": "Aktuelles Styling speichern …", "Save preset": "Preset speichern", "Save preset?": "Preset speichern?", "Saves this card's styling as a new preset.": "Speichert das Styling dieser Karte als neues Preset.", "Shadow (off)": "Schatten (aus)", "Shadow (off) – CSS or theme variable": "Schatten (aus) – CSS oder Theme-Variable", "Shadow (on)": "Schatten (an)", "Shadow (on) – CSS or theme variable": "Schatten (an) – CSS oder Theme-Variable", "Show": "Anzeigen", "Show border": "Rahmen anzeigen", "Size": "Größe", "Solid": "Durchgezogen", "Source": "Quelle", "State": "State · Zustand", "State color": "Farbe State", "Status colors": "Status-Farben", "Status font size (px)": "Schriftgröße Status (px)", "Stored for your HA user, available in every card. A preset contains colors, background, border, shadow, status colors, font and icon sizes and the style.": "Gespeichert für deinen HA-Benutzer, in jeder Karte verfügbar. Ein Preset enthält Farben, Hintergrund, Rahmen, Schatten, Status-Farben, Schrift- und Icongrößen und den Style.", "Switch": "Switch · Schalter", "The styling values of this card will be reset so the selected style takes full effect. Save as a custom preset first?": "Die Styling-Werte dieser Karte werden zurückgesetzt, damit der gewählte Style wieder rein wirkt. Vorher als eigenes Preset speichern?", "Icon (optional)": "Icon (optional)", "Name (optional)": "Name (optional)", "Time font size": "Schriftgröße Uhrzeit", "Title": "Titel", "Title (optional)": "Titel (optional)", "Top": "Oben", "Total clients": "Clients gesamt", "Total duration": "Gesamtdauer", "Total energy": "Energie gesamt", "UV index": "UV-Index", "Unique domains": "Eindeutige Domains", "Unit": "Einheit", "Vertical": "Vertikal", "Volume": "Lautstärke", "Weather Warning": "Wetter-Warnung", "from": "ab", "pp": "%-Pkt.", "BirdNET": "BirdNET", "Date and time": "Datum & Zeit", "Last": "Zuletzt", "Style wrapper (other cards)": "Style-Hülle (andere Karten)", "No wrapped card configured.": "Keine Karte eingebettet.", "Card could not be created:": "Karte konnte nicht erstellt werden:", "Vertical padding (px, default 4)": "Innenabstand oben/unten (px, Standard 4)", "Dial": "Rad", "Period": "Zeitraum", "Updates": "Updates", "Only these entities (optional, replaces the selection above)": "Nur diese Entitäten (optional, ersetzt die Auswahl oben)", "Show updates from": "Updates anzeigen von", "Marketplace": "Marketplace", "Supervisor": "Supervisor", "Home Assistant Supervisor (apps)": "Home Assistant Supervisor (Apps)", "Exclude update entities": "Update-Entitäten ausschließen", "Show versions": "Versionen anzeigen", "Also show up-to-date entries": "Auch aktuelle Einträge anzeigen", "Supervisor color (optional)": "Farbe Supervisor (optional)", "Marketplace color (optional)": "Farbe Marketplace (optional)", "Sum": "Summe", "Change": "Änderung", "Minimum": "Minimum", "Maximum": "Maximum", "Hour": "Stunde", "Value": "Wert", "Current value": "Aktueller Wert", "Change in selected period": "Änderung im gewählten Zeitraum", "Average in selected period": "Mittelwert im gewählten Zeitraum", "Minimum in selected period": "Minimum im gewählten Zeitraum", "Maximum in selected period": "Maximum im gewählten Zeitraum", "Status entity (default: entity of the wrapped card)": "Status-Entität (Standard: Entität der eingebetteten Karte)", "Border (on)": "Rahmen (an)", "Border (off)": "Rahmen (aus)", "Font size of the extra information (px)": "Schriftgröße der Zusatzinformationen (px)", "Chip color (optional, e.g. #00e5ff)": "Farbe der Chips (optional, z. B. #00e5ff)", "Wrapped card type": "Typ der eingebetteten Karte", "custom": "Custom", "Show code editor": "Code-Editor anzeigen", "Show visual editor": "Visuellen Editor anzeigen", "All": "Alle", "Standard": "Standard", "Custom": "Custom", "effective": "wirksam", "Scaling": "Skalierung wirkt auf", "Enlarge the cell": "Zelle mitvergrößern", "Keep the cell size": "Zellengröße beibehalten (Inhalt mittig vergrößern)", "Name alignment": "Ausrichtung des Namens", "Space below the name (px, default 8)": "Abstand unter dem Namen (px, Standard 8)", "Scale (%, default 100)": "Skalierung (%, Standard 100)", "Aspect ratio": "Seitenverhältnis", "Maximum width (px, 0 = unlimited)": "Maximale Breite (px, 0 = unbegrenzt)", "Minimum height (px, 0 = automatic)": "Mindesthöhe (px, 0 = automatisch)", "Vertical alignment (with fixed height)": "Vertikale Ausrichtung (bei fester Höhe)", "Auto": "Auto", "Paste from clipboard": "Aus Zwischenablage einfügen"}};
   const loadFile = (code) => state.cache[code] ??= EMBED[code] ? Promise.resolve(EMBED[code]) : fetch(`${base}translations/${code}.json${query}`, { cache: "no-cache" })
     .then((response) => response.ok ? response.json() : null).catch(() => null);
   async function load(lang) {
@@ -217,16 +217,14 @@ const UCP_CARDS = {
     schema: () => [{ name: "up_sources", selector: { select: { multiple: true, mode: "dropdown", options: Object.entries(UCP_UPDATE_SOURCES).map(([value, label]) => ({ value, label })) } } },
       { name: "entities", selector: { entity: { multiple: true, domain: "update" } } },
       { name: "up_exclude", selector: { entity: { multiple: true, domain: "update" } } },
-      ucpGrid(ucpBool("up_show_versions"), ucpBool("up_show_all")), ucpGrid(ucpText("up_color_supervisor"), ucpText("up_color_marketplace"))],
+      ucpGrid(ucpBool("up_show_versions"), ucpBool("up_show_all")), ucpColor("up_color_supervisor"), ucpColor("up_color_marketplace")],
   },
 
   wrapper: {
     label: "Style wrapper (other cards)",
     defaults: { wrapper_padding: 4, wrapped_card: { type: "energy-date-selection" } },
-    schema: () => [ucpNumber("wrapper_padding", { min: 0, max: 32, step: 1 }),
-      ucpGroup("Size", [ucpGrid(ucpNumber("wrapper_scale", { min: 30, max: 800, step: 5, unit_of_measurement: "%" }), ucpSelect("wrapper_aspect", { auto: "Auto", "1 / 1": "1:1", "4 / 3": "4:3", "3 / 2": "3:2", "16 / 9": "16:9", "2 / 1": "2:1" })),
-        ucpGrid(ucpNumber("wrapper_max_width", { min: 0, max: 2000, step: 10, unit_of_measurement: "px" }), ucpNumber("wrapper_min_height", { min: 0, max: 1500, step: 10, unit_of_measurement: "px" })),
-        ucpSelect("wrapper_scale_mode", { layout: "Enlarge the cell", fixed: "Keep the cell size" }), ucpSelect("wrapper_valign", { top: "Top", center: "Centered", bottom: "Bottom" })])], // das YAML-Feld der eingebetteten Karte steht außerhalb des Formulars (UltimateCardEditor._renderWrapEditor)
+    schema: () => [ucpGroup("Size", [ucpGrid(ucpNumber("wrapper_scale", { min: 30, max: 800, step: 5, unit_of_measurement: "%" }), ucpSelect("wrapper_aspect", { auto: "Auto", "1 / 1": "1:1", "4 / 3": "4:3", "3 / 2": "3:2", "16 / 9": "16:9", "2 / 1": "2:1" })),
+        ucpGrid(ucpNumber("wrapper_max_width", { min: 0, max: 2000, step: 10, unit_of_measurement: "px" }), ucpNumber("wrapper_min_height", { min: 0, max: 1500, step: 10, unit_of_measurement: "px" }))])], // das YAML-Feld der eingebetteten Karte steht außerhalb des Formulars (UltimateCardEditor._renderWrapEditor)
   },
   
 };
@@ -261,21 +259,251 @@ const UCP_PX_FIELDS = new Set(["title_font_size", "state_font_size", "title_icon
   "clock_detail_font_size", "forecast_font_size", "forecast_icon_size"]);
 // Karten ohne Zustandswert (Status): Schriftgröße/Farbe/„Status ausblenden“ wären wirkungslos
 
+// Deckkraft des Schattens als Schieberegler (Standard 30 %)
+const UCP_SHADOW_OPACITY_DEFAULT = 30;
+const UCP_ANGLE_DEFAULT = 180;
+const ucpAngle = (name) => ({ name, selector: { number: { mode: "slider", min: 0, max: 360, step: 5, unit_of_measurement: "°" } } });
+const ucpOpacity = (name) => ({ name, selector: { number: { mode: "slider", min: 0, max: 100, step: 5, unit_of_measurement: "%" } } });
 const ucpStylingBase = (type) => [...((([]))),
   ...(([])),
-  ucpGrid(ucpText("bg_color"), ucpText("border_color")),
-  ucpGrid(ucpText("border_width"), ucpSelect("border_style", UCP_BORDER_STYLES)),
-  ucpGrid(ucpText("shadow_size"), ucpText("shadow_angle")),
-  ucpGrid(ucpText("shadow_opacity"), ucpText("shadow_color")),
-  ucpGrid(ucpText("inset_size"), ucpText("inset_angle")),
-  ucpGrid(ucpText("inset_opacity"), ucpText("inset_color"))];
+  ucpGroup("Background", [ucpColor("bg_color", { gradient: true })]),
+  ucpGroup("Name (color and spacing)", [ucpColor("title_color", { hint: "Applies only to the name of this Style Card, not to the name inside the embedded card." }), ucpGrid(ucpNumber("name_gap", { min: 0, max: 100, step: 1 }))]),
+  ucpGroup("Border", [ucpColor("border_color"), ucpGrid(ucpText("border_width"), ucpSelect("border_style", UCP_BORDER_STYLES))]),
+  ucpGroup("Outer shadow", [ucpBool("shadow_even"), ucpText("shadow_size"), ucpAngle("shadow_angle"), ucpOpacity("shadow_opacity"), ucpColor("shadow_color", { alpha: false })]),
+  ucpGroup("Inner shadow", [ucpBool("inset_even"), ucpText("inset_size"), ucpAngle("inset_angle"), ucpOpacity("inset_opacity"), ucpColor("inset_color", { alpha: false })])];
 const ucpAlign = (value, fallback = "left") => Object.hasOwn(UCP_ALIGN, value) ? value : fallback;
 const ucpGrid = (...schema) => ({ name: "", type: "grid", schema });
 const ucpIconField = (name) => ({ name, selector: { icon: {} } });
 const ucpGroup = (title, schema) => ({ name: "", type: "expandable", title, schema });
 
+// Farbfeld des Editors: Theme-Chips, Farbwähler, Transparenz, Farbverlauf (nur wo erlaubt), Textmodus; speichert normale CSS-Werte
+const ucpColor = (name, options = {}) => ({ name, type: "ucp_color", ...options });
+const UCP_COLOR_THEME = [["Primary", "--primary-color"], ["Accent", "--accent-color"], ["Success", "--success-color"], ["Warning", "--warning-color"],
+  ["Error", "--error-color"], ["Text", "--primary-text-color"], ["Card", "--card-background-color"]];
+const UCP_GRADIENT_PRESETS = [
+  ["Ocean", 160, [["#0ea5e9", 100, 0], ["#1e3a8a", 100, 100]]],
+  ["Sunset", 135, [["#f97316", 100, 0], ["#db2777", 100, 100]]],
+  ["Glass", 135, [["#ffffff", 35, 0], ["#ffffff", 5, 100]]],
+  ["Metal", 90, [["#e5e7eb", 100, 0], ["#9ca3af", 100, 50], ["#e5e7eb", 100, 100]]],
+];
+const ucpHex2 = (n) => Math.max(0, Math.min(255, Math.round(n))).toString(16).padStart(2, "0");
+// Eine Farbe (Text) -> { t: "theme"|"own", v: "--x" | "#rrggbb", a: 0..100 } oder null (nicht lesbar)
+function ucpParseColor(text) {
+  text = String(text ?? "").trim();
+  let m = /^var\(\s*(--[\w-]+)\s*\)$/.exec(text);
+  if (m) return UCP_COLOR_THEME.some((t) => t[1] === m[1]) ? { t: "theme", v: m[1], a: 100 } : null;
+  m = /^color-mix\(\s*in srgb\s*,\s*var\(\s*(--[\w-]+)\s*\)\s+(\d+(?:\.\d+)?)%\s*,\s*transparent\s*\)$/.exec(text);
+  if (m) return UCP_COLOR_THEME.some((t) => t[1] === m[1]) ? { t: "theme", v: m[1], a: Math.round(+m[2]) } : null;
+  m = /^#([0-9a-f]{3,4}|[0-9a-f]{6}|[0-9a-f]{8})$/i.exec(text);
+  if (m) {
+    let h = m[1];
+    if (h.length <= 4) h = [...h].map((c) => c + c).join("");
+    return { t: "own", v: "#" + h.slice(0, 6).toLowerCase(), a: h.length === 8 ? Math.round(parseInt(h.slice(6), 16) / 2.55) : 100 };
+  }
+  m = /^rgba?\(\s*(\d+)\s*[, ]\s*(\d+)\s*[, ]\s*(\d+)\s*(?:[,/]\s*([\d.]+)(%?)\s*)?\)$/i.exec(text);
+  if (m) return { t: "own", v: "#" + ucpHex2(+m[1]) + ucpHex2(+m[2]) + ucpHex2(+m[3]), a: m[4] == null ? 100 : Math.round(m[5] ? +m[4] : +m[4] * 100) };
+  return null;
+}
+function ucpColorText(c) {
+  if (!c) return "";
+  if (c.t === "theme") return c.a >= 100 ? "var(" + c.v + ")" : "color-mix(in srgb, var(" + c.v + ") " + c.a + "%, transparent)";
+  if (c.a >= 100) return c.v;
+  return "rgba(" + parseInt(c.v.slice(1, 3), 16) + ", " + parseInt(c.v.slice(3, 5), 16) + ", " + parseInt(c.v.slice(5, 7), 16) + ", " + Math.round(c.a) / 100 + ")";
+}
+// Kommas auf oberster Ebene trennen (Klammern beachten)
+function ucpSplitTop(text) {
+  const out = []; let depth = 0, cur = "";
+  for (const ch of text) {
+    if (ch === "(") depth++; else if (ch === ")") depth--;
+    if (ch === "," && depth === 0) { out.push(cur.trim()); cur = ""; } else cur += ch;
+  }
+  if (cur.trim()) out.push(cur.trim());
+  return out;
+}
+// Verlauf (Text) -> { type, angle, stops:[{c,p}] } oder null
+function ucpParseGradient(text) {
+  text = String(text ?? "").trim();
+  const m = /^(linear|radial)-gradient\((.*)\)$/is.exec(text);
+  if (!m) return null;
+  const parts = ucpSplitTop(m[2]);
+  let angle = 180;
+  const first = parts[0] ?? "";
+  if (m[1] === "linear") { const a = /^(-?\d+(?:\.\d+)?)deg$/.exec(first); if (!a) return null; angle = Math.round(+a[1]); parts.shift(); }
+  else { if (first !== "circle") return null; parts.shift(); }
+  if (parts.length < 2 || parts.length > 5) return null;
+  const stops = [];
+  for (const part of parts) {
+    const s = /^(.*?)\s+(-?\d+(?:\.\d+)?)%$/.exec(part);
+    if (!s) return null;
+    const color = ucpParseColor(s[1]);
+    if (!color) return null;
+    stops.push({ c: color, p: Math.max(0, Math.min(100, Math.round(+s[2]))) });
+  }
+  return { type: m[1], angle, stops };
+}
+function ucpGradientText(g) {
+  const list = g.stops.slice().sort((a, b) => a.p - b.p).map((s) => ucpColorText(s.c) + " " + s.p + "%").join(", ");
+  return g.type === "radial" ? "radial-gradient(circle, " + list + ")" : "linear-gradient(" + g.angle + "deg, " + list + ")";
+}
+
+class UcpColorField extends HTMLElement {
+  constructor() { super(); this._data = ""; this._last = null; this._raw = false; this.attachShadow({ mode: "open" }); }
+  set schema(v) {
+    const sig = JSON.stringify([!!v?.gradient, v?.alpha !== false, v?.hint ?? ""]);
+    const changed = sig !== this._schemaSig;
+    this._schema = v; this._schemaSig = sig;
+    if (changed && this._drawn) this._load();
+  }
+  get schema() { return this._schema; }
+  set data(v) { this._data = v ?? ""; if (this._last === this._data) return; this._last = this._data; this._parse(); this._draw(); }
+  get data() { return this._data; }
+  set label(v) { if (v === this._label) return; this._label = v; if (this._labelEl) this._labelEl.textContent = v ?? ""; }
+  get label() { return this._label; }
+  set helper(v) { this._helper = v; }
+  set disabled(v) { this._disabled = v; }
+  set hass(v) { this._hass = v; }
+  connectedCallback() { if (!this._drawn) { this._parse(); this._draw(); } }
+  _load() { this._parse(); this._draw(); }
+  _opts() { return { gradient: !!this._schema?.gradient, alpha: this._schema?.alpha !== false }; }
+  _parse() {
+    const text = String(this._data ?? "").trim();
+    this._raw = false;
+    this._mode = "solid";
+    this._solid = null;
+    this._grad = { type: "linear", angle: 135, stops: [{ c: { t: "own", v: "#0ea5e9", a: 100 }, p: 0 }, { c: { t: "own", v: "#1e3a8a", a: 100 }, p: 100 }] };
+    this._own = "#1e88e5";
+    if (!text) return;
+    const g = this._opts().gradient ? ucpParseGradient(text) : null;
+    if (g) { this._mode = "gradient"; this._grad = g; return; }
+    const c = ucpParseColor(text);
+    if (c) { this._solid = c; if (c.t === "own") this._own = c.v; this._ownSel = c.t === "own"; return; }
+    this._raw = true;
+  }
+  _emit(text) {
+    this._last = text; this._data = text;
+    this.dispatchEvent(new CustomEvent("value-changed", { detail: { value: text }, bubbles: true, composed: true }));
+    this._refresh();
+  }
+  _value() {
+    if (this._mode === "gradient") return ucpGradientText(this._grad);
+    return this._solid ? ucpColorText(this._solid) : "";
+  }
+  _refresh() {
+    const root = this.shadowRoot;
+    const value = this._raw ? String(this._data ?? "") : this._value();
+    const sw = root.querySelector(".sw"), val = root.querySelector(".val"), rst = root.querySelector(".rst");
+    if (sw) sw.style.background = value || "transparent";
+    if (val) val.textContent = value ? value : ucpT("Style default");
+    if (rst) rst.style.visibility = value ? "visible" : "hidden";
+  }
+  _draw() {
+    this._drawn = true;
+    const o = this._opts(), root = this.shadowRoot;
+    const t = (s) => ucpT(s);
+    const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+    const own = this._solid?.t === "own" || (this._ownSel && !this._solid);
+    const chips = UCP_COLOR_THEME.map(([n, v]) => '<button type="button" class="chip' + (this._solid?.t === "theme" && this._solid.v === v ? " on" : "") + '" data-theme="' + v + '"><span class="dot" style="background:var(' + v + ')"></span>' + esc(t(n)) + "</button>").join("")
+      + '<button type="button" class="chip' + (own ? " on" : "") + '" data-own="1"><span class="dot" style="background:' + esc(this._own) + '"></span>' + esc(t("Custom")) + "</button>";
+    const solidPanel = () => {
+      let h = '<div class="chips">' + chips + "</div>";
+      if (own) h += '<div class="row"><label>' + esc(t("Custom color")) + '</label><input type="color" class="pick" value="' + esc(this._solid?.v ?? this._own) + '"></div>';
+      if (o.alpha && this._solid) h += '<div class="row"><label>' + esc(t("Opacity")) + '</label><input type="range" class="alpha" min="0" max="100" step="5" value="' + this._solid.a + '"><span class="aout">' + this._solid.a + " %</span></div>";
+      return h;
+    };
+    const stopColorHtml = (s, i) => {
+      const opts = ['<option value="own"' + (s.c.t === "own" ? " selected" : "") + ">" + esc(t("Custom")) + "</option>"].concat(UCP_COLOR_THEME.map(([n, v]) => '<option value="' + v + '"' + (s.c.t === "theme" && s.c.v === v ? " selected" : "") + ">" + esc(t(n)) + "</option>")).join("");
+      return '<div class="stop" data-i="' + i + '"><div class="c"><small>' + esc(t("Color")) + "</small>"
+        + (s.c.t === "own" ? '<input type="color" class="spick" value="' + esc(s.c.v) + '">' : '<span class="bar" style="background:var(' + s.c.v + ')"></span>')
+        + '<select class="ssel">' + opts + "</select></div>"
+        + '<div><small>' + esc(t("Opacity")) + ' <b class="sa">' + s.c.a + '</b> %</small><input type="range" class="salpha" min="0" max="100" step="5" value="' + s.c.a + '"></div>'
+        + '<div><small>' + esc(t("Position")) + ' <b class="sp">' + s.p + '</b> %</small><input type="range" class="spos" min="0" max="100" step="5" value="' + s.p + '"></div>'
+        + '<button type="button" class="x" aria-label="' + esc(t("Remove stop")) + '"' + (this._grad.stops.length <= 2 ? ' disabled style="opacity:.4"' : "") + '><ha-icon icon="mdi:close"></ha-icon></button></div>';
+    };
+    const gradPanel = () => {
+      const g = this._grad;
+      let h = '<div class="chips">' + UCP_GRADIENT_PRESETS.map(([n, a, st], i) => '<button type="button" class="chip" data-preset="' + i + '"><span class="bar" style="background:linear-gradient(90deg,' + st.map((s) => ucpColorText({ t: "own", v: s[0], a: s[1] }) + " " + s[2] + "%").join(",") + ')"></span>' + esc(t(n)) + "</button>").join("") + "</div>";
+      h += '<div class="row"><label>' + esc(t("Type")) + '</label><select class="gtype"><option value="linear"' + (g.type === "linear" ? " selected" : "") + ">" + esc(t("Linear")) + '</option><option value="radial"' + (g.type === "radial" ? " selected" : "") + ">" + esc(t("Radial")) + "</option></select></div>";
+      if (g.type === "linear") h += '<div class="row"><label>' + esc(t("Direction")) + '</label><input type="range" class="gang" min="0" max="360" step="5" value="' + g.angle + '"><span class="gout">' + g.angle + "°</span></div>";
+      h += g.stops.map(stopColorHtml).join("");
+      if (g.stops.length < 5) h += '<button type="button" class="add"><ha-icon icon="mdi:plus"></ha-icon> ' + esc(t("Add color stop")) + "</button>";
+      return h;
+    };
+    const rawPanel = () => '<div class="row"><input type="text" class="rawin" value="' + esc(this._data ?? "") + '" placeholder="' + esc(t("CSS color, theme variable or gradient")) + '"></div>';
+    const showRaw = this._raw || this._textMode;
+    root.innerHTML = '<style>'
+      + ":host{display:block}.f{border:1px solid var(--divider-color,#8884);border-radius:12px;padding:10px 12px;color:var(--primary-text-color)}"
+      + ".h{display:flex;align-items:center;gap:8px;margin-bottom:8px}.lab{flex:1;font-size:14px;font-weight:500}"
+      + "button,select,input{font:inherit;color:inherit}"
+      + "button{cursor:pointer;background:transparent;border:1px solid var(--divider-color,#8886);border-radius:8px;padding:3px 9px;font-size:13px}"
+      + ".seg{display:inline-flex;border:1px solid var(--divider-color,#8886);border-radius:8px;overflow:hidden}.seg button{border:0;border-radius:0}.seg button.on{background:var(--primary-color);color:var(--text-primary-color,#fff)}"
+      + ".ib{padding:2px 6px;display:inline-flex;align-items:center;--mdc-icon-size:18px}.ib.on{background:var(--primary-color);color:var(--text-primary-color,#fff)}"
+      + ".chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}.chip{display:inline-flex;align-items:center;gap:6px}.chip.on{outline:2px solid var(--primary-color);outline-offset:-1px}"
+      + ".dot{width:14px;height:14px;border-radius:50%;border:1px solid var(--divider-color,#8886);display:inline-block}.bar{width:44px;height:14px;border-radius:4px;border:1px solid var(--divider-color,#8886);display:inline-block}"
+      + ".row{display:flex;align-items:center;gap:10px;margin-bottom:8px}.row label{font-size:13px;color:var(--secondary-text-color);min-width:84px}.row input[type=range]{flex:1}"
+      + "input[type=text],select{background:var(--card-background-color);border:1px solid var(--divider-color,#8886);border-radius:8px;padding:6px 8px;min-width:0}input[type=text]{flex:1}"
+      + "input[type=color]{width:56px;height:30px;padding:2px;background:transparent;border:1px solid var(--divider-color,#8886);border-radius:8px}"
+      + ".stop{display:grid;grid-template-columns:100px 1fr 1fr 32px;gap:10px;align-items:center;padding:8px 0;border-top:1px solid var(--divider-color,#8884)}"
+      + ".stop small{display:block;font-size:11px;color:var(--secondary-text-color)}.stop select{width:100%;margin-top:4px}.stop .bar{display:block;width:56px;height:30px}.stop input[type=range]{width:100%}"
+      + ".prev{height:40px;border-radius:8px;border:1px solid var(--divider-color,#8884);position:relative;overflow:hidden;margin:8px 0 4px;background-image:linear-gradient(45deg,#8883 25%,transparent 25%,transparent 75%,#8883 75%),linear-gradient(45deg,#8883 25%,transparent 25%,transparent 75%,#8883 75%);background-size:16px 16px;background-position:0 0,8px 8px}"
+      + ".hint{font-size:12px;color:var(--secondary-text-color);margin:-2px 0 8px}.sw{position:absolute;inset:0}.val{font-size:11px;font-family:monospace;color:var(--secondary-text-color);word-break:break-all}"
+      + "</style>"
+      + '<div class="f"><div class="h"><span class="lab">' + esc(this._label ?? "") + "</span>"
+      + (o.gradient && !showRaw ? '<span class="seg"><button type="button" data-mode="solid" class="' + (this._mode === "solid" ? "on" : "") + '">' + esc(t("Solid")) + '</button><button type="button" data-mode="gradient" class="' + (this._mode === "gradient" ? "on" : "") + '">' + esc(t("Gradient")) + "</button></span>" : "")
+      + '<button type="button" class="ib txt' + (showRaw ? " on" : "") + '" aria-label="' + esc(t("Text mode")) + '" title="' + esc(t("Text mode")) + '"><ha-icon icon="mdi:code-tags"></ha-icon></button>'
+      + '<button type="button" class="ib rst" aria-label="' + esc(t("Reset to style default")) + '" title="' + esc(t("Reset to style default")) + '"><ha-icon icon="mdi:restore"></ha-icon></button></div>'
+      + (this._schema?.hint ? '<div class="hint">' + esc(t(this._schema.hint)) + "</div>" : "")
+      + (showRaw ? rawPanel() : this._mode === "gradient" ? gradPanel() : solidPanel())
+      + '<div class="prev"><div class="sw"></div></div><div class="val"></div></div>';
+    this._labelEl = root.querySelector(".lab");
+    this._wire();
+    this._refresh();
+  }
+  _wire() {
+    const root = this.shadowRoot, q = (s) => root.querySelector(s);
+    root.querySelectorAll("[data-mode]").forEach((b) => b.addEventListener("click", () => {
+      const mode = b.dataset.mode;
+      if (mode === this._mode) return;
+      this._mode = mode;
+      if (mode === "gradient" && !this._grad.stops.length) this._grad = { type: "linear", angle: 135, stops: [] };
+      this._emit(this._value()); this._draw();
+    }));
+    q(".txt")?.addEventListener("click", () => { this._textMode = !this._textMode; if (!this._textMode && this._raw) { this._parse(); } this._draw(); });
+    q(".rst")?.addEventListener("click", () => { this._solid = null; this._ownSel = false; this._raw = false; this._textMode = false; this._mode = "solid"; this._emit(""); this._draw(); });
+    q(".rawin")?.addEventListener("change", (e) => { this._raw = true; this._emit(e.target.value.trim()); this._parse(); this._textMode = true; this._refresh(); });
+    root.querySelectorAll("[data-theme]").forEach((b) => b.addEventListener("click", () => {
+      const a = this._solid?.a ?? 100; this._solid = { t: "theme", v: b.dataset.theme, a }; this._ownSel = false; this._emit(this._value()); this._draw();
+    }));
+    q("[data-own]")?.addEventListener("click", () => {
+      const a = this._solid?.a ?? 100; this._solid = { t: "own", v: this._own, a }; this._ownSel = true; this._emit(this._value()); this._draw();
+    });
+    q(".pick")?.addEventListener("input", (e) => { this._own = e.target.value; this._solid = { t: "own", v: this._own, a: this._solid?.a ?? 100 }; this._emit(this._value()); });
+    q(".alpha")?.addEventListener("input", (e) => { this._solid.a = +e.target.value; q(".aout").textContent = this._solid.a + " %"; this._emit(this._value()); });
+    root.querySelectorAll("[data-preset]").forEach((b) => b.addEventListener("click", () => {
+      const [, a, st] = UCP_GRADIENT_PRESETS[+b.dataset.preset];
+      this._grad = { type: "linear", angle: a, stops: st.map((s) => ({ c: { t: "own", v: s[0], a: s[1] }, p: s[2] })) };
+      this._emit(this._value()); this._draw();
+    }));
+    q(".gtype")?.addEventListener("change", (e) => { this._grad.type = e.target.value; this._emit(this._value()); this._draw(); });
+    q(".gang")?.addEventListener("input", (e) => { this._grad.angle = +e.target.value; q(".gout").textContent = this._grad.angle + "°"; this._emit(this._value()); });
+    q(".add")?.addEventListener("click", () => { if (this._grad.stops.length < 5) { this._grad.stops.push({ c: { t: "own", v: "#ffffff", a: 100 }, p: 50 }); this._emit(this._value()); this._draw(); } });
+    root.querySelectorAll(".stop").forEach((row) => {
+      const s = this._grad.stops[+row.dataset.i];
+      row.querySelector(".spick")?.addEventListener("input", (e) => { s.c.v = e.target.value; this._emit(this._value()); });
+      row.querySelector(".ssel").addEventListener("change", (e) => {
+        const v = e.target.value;
+        s.c = v === "own" ? { t: "own", v: s.c.t === "own" ? s.c.v : "#ffffff", a: s.c.a } : { t: "theme", v, a: s.c.a };
+        this._emit(this._value()); this._draw();
+      });
+      row.querySelector(".salpha").addEventListener("input", (e) => { s.c.a = +e.target.value; row.querySelector(".sa").textContent = s.c.a; this._emit(this._value()); });
+      row.querySelector(".spos").addEventListener("input", (e) => { s.p = +e.target.value; row.querySelector(".sp").textContent = s.p; this._emit(this._value()); });
+      row.querySelector(".x").addEventListener("click", () => { if (this._grad.stops.length > 2) { this._grad.stops.splice(+row.dataset.i, 1); this._emit(this._value()); this._draw(); } });
+    });
+  }
+}
+if (!customElements.get("ha-form-ucp_color")) customElements.define("ha-form-ucp_color", UcpColorField);
+
 // Kopfzeilen des Editors (für alle Kartentypen gleich): Name | Icon, Name ausblenden | Icon ausblenden, Status ausblenden | Laufschrift
-const ucpHeadFields = (type) => [ucpGrid(ucpText("name"), ucpSelect("name_align", UCP_ALIGN)), ucpGrid(ucpText("title_font_size"), ucpText("title_color")), ucpNumber("name_gap", { min: 0, max: 100, step: 1 })];
+const ucpHeadFields = (type) => [ucpGrid(ucpText("name"), ucpSelect("name_align", UCP_ALIGN)), ucpGrid(ucpText("title_font_size"), ...(type === "wrapper" ? [ucpNumber("wrapper_padding", { min: 0, max: 32, step: 1 })] : []))];
 // Optionen, die im aufklappbaren Bereich "Styling" (Farben, Größen, Schriftgrößen) landen
 const UCP_STYLING_NAMES = new Set(["state_font_size", "clock_time_font_size", "clock_date_font_size", "clock_detail_font_size",
   "forecast_font_size", "forecast_icon_size", "forecast_icon_color", "heating_color", "light_colors", "gauge_width", "line_width",
@@ -439,13 +667,13 @@ const UCP_LABELS = {
 
   al_color: "Chip color (optional, e.g. #00e5ff)",    up_sources: "Show updates from", up_exclude: "Exclude update entities", up_show_versions: "Show versions", up_show_all: "Also show up-to-date entries", up_color_supervisor: "Supervisor color (optional)", up_color_marketplace: "Marketplace color (optional)",         
 
-   wrapper_padding: "Vertical padding of the wrapped card (px, default 4)", name_align: "Name alignment", name_gap: "Space below the name (px, default 8)", wrapper_scale: "Scale (%, default 100)", wrapper_scale_mode: "Scaling", wrapper_aspect: "Aspect ratio", wrapper_max_width: "Maximum width (px, 0 = unlimited)", wrapper_min_height: "Minimum height (px, 0 = automatic)", wrapper_valign: "Vertical alignment (with fixed height)",    
+   wrapper_padding: "Vertical padding (px, default 4)", name_align: "Name alignment", name_gap: "Space below the name (px, default 8)", wrapper_scale: "Scale (%, default 100)", wrapper_scale_mode: "Scaling", wrapper_aspect: "Aspect ratio", wrapper_max_width: "Maximum width (px, 0 = unlimited)", wrapper_min_height: "Minimum height (px, 0 = automatic)", wrapper_valign: "Vertical alignment (with fixed height)",    
   name: "Name (optional)", 
 
       title_font_size: "Name font size (px)", title_color: "Name color", title_icon_color: "Icon color", card_shadow_on: "Shadow (on) – CSS or theme variable", card_shadow_off: "Shadow (off) – CSS or theme variable", card_color_on: "Card (on)", card_color_off: "Card (off)", status_entity: "Status entity (default: entity of the wrapped card)", border_color_on: "Border (on)", border_color_off: "Border (off)",  
-      bg_color: "Background (color or gradient)", border_color: "Border color", border_width: "Border width (px)", border_style: "Border style",
-  shadow_size: "Outer shadow (size)", shadow_angle: "Outer shadow (angle)", shadow_opacity: "Outer shadow (opacity)", shadow_color: "Outer shadow (color)",
-  inset_size: "Inner shadow (size)", inset_angle: "Inner shadow (angle)", inset_opacity: "Inner shadow (opacity)", inset_color: "Inner shadow (color)", state_color: "State color", title_icon_size: "Icon size (px)",    card_style: "Style",
+      bg_color: "Background (color or gradient)", border_color: "Border color", border_width: "Border width (px, empty = default, 0 = none)", border_style: "Border style",
+  shadow_size: "Outer shadow (size)", shadow_even: "Outer shadow: evenly around the card", shadow_angle: "Outer shadow (angle, not used when even)", shadow_opacity: "Outer shadow (opacity)", shadow_color: "Outer shadow (color)",
+  inset_size: "Inner shadow (size)", inset_even: "Inner shadow: evenly inside the card", inset_angle: "Inner shadow (angle, not used when even)", inset_opacity: "Inner shadow (opacity)", inset_color: "Inner shadow (color)", on_shadow_size: "Outer shadow (size)", on_shadow_even: "Outer shadow: evenly around the card", on_shadow_angle: "Outer shadow (angle, not used when even)", on_shadow_opacity: "Outer shadow (opacity)", on_shadow_color: "Outer shadow (color)", on_inset_size: "Inner shadow (size)", on_inset_even: "Inner shadow: evenly inside the card", on_inset_angle: "Inner shadow (angle, not used when even)", on_inset_opacity: "Inner shadow (opacity)", on_inset_color: "Inner shadow (color)", state_color: "State color", title_icon_size: "Icon size (px)",    card_style: "Style",
    border: "Show border",   
      
        state_font_size: "Status font size (px)",
@@ -495,6 +723,27 @@ function ucpLeanConfig(c) {
     out[k] = v;
   }
   return out;
+}
+
+// Popup-Auslöser (popup_trigger): öffnet das Popup bei einem Wechsel der Entität bzw. des Attributs auf den Wert; nicht beim Laden und nicht in der Editor-Vorschau
+function ucpPopupTrigger(card, hass) {
+  const t = card._config?.popup_trigger, id = t?.entity;
+  if (!id || !t.section) { card._ptReady = false; return; }
+  const object = hass?.states?.[id], attr = String(t.attribute ?? "").trim();
+  const raw = !object ? undefined : attr ? object.attributes?.[attr] : object.state;
+  const now = raw === undefined || raw === null ? undefined : typeof raw === "object" ? JSON.stringify(raw) : String(raw);
+  const prev = card._ptPrev;
+  card._ptPrev = now;
+  if (!card._ptReady) { card._ptReady = true; return; }
+  if (now === undefined || now === prev) return;
+  const want = String(t.state ?? "").trim().toLowerCase();
+  if (want && now.toLowerCase() !== want) return;
+  let node = card;
+  for (let i = 0; i < 30 && node; i++) {
+    if (["hui-card-preview", "hui-dialog-edit-card", "hui-card-element-editor"].includes(node.localName)) return;
+    node = node.parentElement || node.getRootNode?.()?.host;
+  }
+  window.__haPopupOpener?.open({ section: t.section, card: t.card, popup_title: t.popup_title, hide_title: t.hide_title, dashboard: t.dashboard, width: t.width, auto_close: t.auto_close }, card);
 }
 
 class UltimateCardEditor extends HTMLElement {
@@ -585,6 +834,7 @@ class UltimateCardEditor extends HTMLElement {
         this._config = ucpConfig({ ...this._config, wrapped_card: stub });
         this._emitConfig();
         this._renderWrapEditor();
+        this._wrapOpenDlg();
       });
       const holder = document.createElement("div");
       holder.style.cssText = "display:block;width:100%;min-width:0";
@@ -592,11 +842,39 @@ class UltimateCardEditor extends HTMLElement {
       modeBtn.type = "button";
       modeBtn.style.cssText = "display:none;cursor:pointer;font:inherit;font-size:13px;margin:8px 0 0;padding:6px 12px;border-radius:16px;border:1px solid var(--divider-color,#555);background:transparent;color:var(--primary-color)";
       modeBtn.addEventListener("click", () => { const ed = this._wrapEd; if (ed?.toggleMode) ed.toggleMode(); else if (ed) ed.GUImode = !ed.GUImode; });
-      box.append(bar, sel, holder, modeBtn);
+      // Der Editor der eingebetteten Karte liegt in einem eigenen Fenster (Speichern / Abbrechen); im Haupteditor bleiben nur Auswahl und Knopf
+      const btnCss = "cursor:pointer;font:inherit;font-size:14px;padding:8px 16px;border-radius:18px;border:1px solid var(--divider-color,#555);background:transparent;color:var(--primary-text-color)";
+      const cfgBtn = document.createElement("button");
+      cfgBtn.type = "button"; cfgBtn.style.cssText = btnCss + ";background:var(--primary-color);color:var(--text-primary-color,#fff);border-color:var(--primary-color);display:none;margin:12px 0 20px";
+      cfgBtn.addEventListener("click", () => this._wrapOpenDlg());
+      const dlg = document.createElement("dialog");
+      dlg.style.cssText = "width:min(760px,94vw);max-height:90vh;padding:0;border:0;border-radius:12px;background:var(--card-background-color,#1c1c1c);color:var(--primary-text-color);overflow:hidden;box-shadow:0 8px 32px rgba(0,0,0,.5)";
+      const head = document.createElement("div");
+      head.style.cssText = "display:flex;align-items:center;gap:8px;padding:12px 16px;border-bottom:1px solid var(--divider-color,#555)";
+      const title = document.createElement("span");
+      title.style.cssText = "flex:1;font-weight:500;font-size:16px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap";
+      modeBtn.style.margin = "0";
+      head.append(title, modeBtn);
+      holder.style.cssText = "display:block;min-width:0;padding:12px 16px;overflow:auto;max-height:calc(90vh - 140px)";
+      const foot = document.createElement("div");
+      foot.style.cssText = "display:flex;justify-content:flex-end;gap:8px;padding:12px 16px;border-top:1px solid var(--divider-color,#555)";
+      const cancelBtn = document.createElement("button"), saveBtn = document.createElement("button");
+      cancelBtn.type = saveBtn.type = "button";
+      cancelBtn.style.cssText = btnCss; saveBtn.style.cssText = btnCss + ";background:var(--primary-color);color:var(--text-primary-color,#fff);border-color:var(--primary-color)";
+      cancelBtn.textContent = ucpT("Cancel"); saveBtn.textContent = ucpT("Save");
+      cancelBtn.addEventListener("click", () => this._wrapCloseDlg(false));
+      saveBtn.addEventListener("click", () => this._wrapCloseDlg(true));
+      foot.append(cancelBtn, saveBtn);
+      dlg.append(head, holder, foot);
+      dlg.addEventListener("cancel", (event) => { event.preventDefault(); this._wrapCloseDlg(false); });
+      dlg.addEventListener("keydown", (event) => { if (event.key === "Escape") event.stopPropagation(); });
+      for (const name of ["config-changed", "value-changed", "closed"]) dlg.addEventListener(name, (event) => event.stopPropagation());
+      box.append(bar, sel, cfgBtn, dlg);
+      this._wrapCfgBtn = cfgBtn; this._wrapDlg = dlg; this._wrapDlgTitle = title; this._wrapDlgOpen = false; this._wrapDraft = null;
       this._wrapBox = box; this._wrapBar = bar; this._wrapSel = sel; this._wrapHolder = holder; this._wrapModeBtn = modeBtn;
       this._wrapPushed = undefined; this._wrapEcho = undefined; this._wrapEd = null; this._wrapEdKind = null; this._wrapCat = "all";
     }
-    if (this._form && this._wrapBox.previousElementSibling !== this._form) this._form.after(this._wrapBox);
+    if (this._form && this._form.previousElementSibling !== this._wrapBox) this._form.before(this._wrapBox);
     if (!this._wrapFavsAsked && this._hass) { this._wrapFavsAsked = true; this._wrapLoadFavs(); }
     const cats = [["all", ucpT("All")], ["core", ucpT("Standard")], ["energy", ucpT("Energy")], ["custom", ucpT("Custom")]];
     const clip = readClip();
@@ -633,6 +911,7 @@ class UltimateCardEditor extends HTMLElement {
         const json = JSON.stringify(value);
         if (json === this._wrapEcho) return;
         this._wrapEcho = json; this._wrapPushed = json;
+        if (this._wrapDlgOpen) { this._wrapDraft = value; return; }
         this._config = ucpConfig({ ...this._config, wrapped_card: value });
         this._emitConfig();
         sel.value = value.type ?? "";
@@ -657,10 +936,37 @@ class UltimateCardEditor extends HTMLElement {
     if (this._lovelace) ed.lovelace = this._lovelace;
     if (!hasVisual) ed.label = ucpT(UCP_LABELS.wrapped_card);
     const json = JSON.stringify(c.wrapped_card ?? null);
-    if (json !== this._wrapPushed && json !== this._wrapEcho) {
+    if (!this._wrapDlgOpen && json !== this._wrapPushed && json !== this._wrapEcho) {
       this._wrapPushed = json;
       ed.value = c.wrapped_card;
     }
+    if (this._wrapCfgBtn) { this._wrapCfgBtn.style.display = type ? "inline-block" : "none"; this._wrapCfgBtn.textContent = ucpT("Configure selected card"); }
+  }
+
+  // Fenster mit dem Editor der eingebetteten Karte: gearbeitet wird an einer Kopie, erst "Speichern" übernimmt sie in die Style Card
+  _wrapOpenDlg() {
+    const dlg = this._wrapDlg, ed = this._wrapEd, card = this._config?.wrapped_card;
+    if (!dlg || !ed || !card?.type || this._wrapDlgOpen) return;
+    this._wrapDraft = JSON.parse(JSON.stringify(card));
+    this._wrapDlgOpen = true;
+    ed.hass = this._hass;
+    if (this._lovelace) ed.lovelace = this._lovelace;
+    this._wrapEcho = undefined; this._wrapPushed = JSON.stringify(card);
+    ed.value = JSON.parse(JSON.stringify(card));
+    this._wrapDlgTitle.textContent = ucpT("Configure card") + ": " + card.type;
+    try { dlg.showModal(); } catch { dlg.setAttribute("open", ""); }
+  }
+
+  _wrapCloseDlg(save) {
+    const dlg = this._wrapDlg, draft = this._wrapDraft;
+    this._wrapDlgOpen = false; this._wrapDraft = null;
+    try { dlg?.close(); } catch { dlg?.removeAttribute("open"); }
+    if (save && draft && JSON.stringify(draft) !== JSON.stringify(this._config.wrapped_card)) {
+      this._wrapEcho = undefined; this._wrapPushed = undefined;
+      this._config = ucpConfig({ ...this._config, wrapped_card: draft });
+      this._emitConfig();
+    }
+    this._renderWrapEditor();
   }
 
   set lovelace(value) {
@@ -779,13 +1085,13 @@ class UltimateCardEditor extends HTMLElement {
 
   // Style-Wechsel (vordefinierter Style oder eigenes Preset): Styling-Werte zurücksetzen, vorher ggf. als Preset sichern
   async _styleChange(old, target) {
-    const apply = () => {
+    const apply = (keep = false) => {
       const next = { ...old };
-      for (const key of UCP_RESET_KEYS) delete next[key];
+      if (!keep) for (const key of UCP_RESET_KEYS) delete next[key];
       let style = target;
       if (target.startsWith("preset:")) {
         const preset = (this._presets ?? []).find((p) => "preset:" + p.id === target);
-        if (preset) { Object.assign(next, preset.values); style = preset.style || "default"; } else style = old.card_style || "default";
+        if (preset) { if (!keep) Object.assign(next, preset.values); style = preset.style || "default"; } else style = old.card_style || "default";
       }
       if (style && style !== "default") next.card_style = style; else delete next.card_style;
       this._config = ucpConfig(next);
@@ -794,13 +1100,13 @@ class UltimateCardEditor extends HTMLElement {
     };
     if (!this._hasStyling(old) || this._matchesPreset(old)) { apply(); return; }
     const answer = await ucpDialog({
-      title: "Save preset?", input: "My preset",
-      text: "The styling values of this card will be reset so the selected style takes full effect. Save as a custom preset first?",
-      buttons: [{ id: "save", label: "Save", primary: true }, { id: "discard", label: "Discard" }, { id: "cancel", label: "Cancel" }],
+      title: "Change style", input: "My preset",
+      text: "This card has its own styling values (colors, border, shadow …). Keep them with the new style, or reset them so the new style takes full effect? To keep a copy, enter a name and save them as a preset first.",
+      buttons: [{ id: "keep", label: "Keep my values", primary: true }, { id: "discard", label: "Reset values" }, { id: "save", label: "Save as preset and reset" }, { id: "cancel", label: "Cancel" }],
     });
     if (!answer || answer.button === "cancel") { this._render(); return; }
     if (answer.button === "save") await this._saveCurrentAs(answer.value || "My preset", old);
-    apply();
+    apply(answer.button === "keep");
   }
 
   // Button im Editor, der den Preset-Manager (Popup) öffnet
@@ -905,7 +1211,7 @@ class UltimateCardEditor extends HTMLElement {
     this._energyEditorInitialized = false;
     this._energyEditor?.remove();
     this._energyEditor = this._energyEditorConfig = null;
-    const key = JSON.stringify([c.card_type, c.layout, c.clock_style, c.follow_energy_date, c.segmented, c.climate_view, !!this._hass?.states, (null), (null)]);
+    const key = JSON.stringify([c.card_type, c.layout, c.clock_style, c.follow_energy_date, c.segmented, c.climate_view, !!this._hass?.states, (this._presets ?? []).map((p) => p.id + p.name).join("|"), (null)]);
     if (key !== this._schemaKey) {
       this._schemaKey = key;
       const dial = false;
@@ -936,7 +1242,7 @@ class UltimateCardEditor extends HTMLElement {
       const rest = layoutField ? [layoutField, ...restFields] : restFields;
       this._form.schema = ucpTrSchema([...primary, this._styleField(), ...ucpHeadFields(c.card_type)]);
       this._form2.schema = ucpTrSchema([ucpGroup("Styling", [...ucpStylingBase(c.card_type), ...styling, ...((([ucpGroup("Status colors", ucpWrapStatusRows())])))]),
-        ...(rest.length ? [ucpGroup("Card-specific settings", rest)] : [])]);
+        ...(rest.length ? (c.card_type === "wrapper" ? rest : [ucpGroup("Card-specific settings", rest)]) : [])]);
       this._ensureDetailPanel();
       this._detailForm.schema = ucpTrSchema([ucpText("detail_font_size"), ...(UCP_DETAIL_LABELS[c.card_type] ?? []).map((label, index) =>
         this._detailSchema(label, ucpDetailKey("builtin", index), (undefined)))]);
@@ -950,6 +1256,9 @@ class UltimateCardEditor extends HTMLElement {
     data.card_layout = c.card_layout ?? "vertical";
     data.dwd_layout = c.dwd_layout === "vertical" ? "vertical" : "horizontal";
     for (const key of [...UCP_PX_FIELDS, ...UCP_CUSTOM_KEYS]) if (data[key] != null) data[key] = String(data[key]);
+    for (const key of ["shadow_angle", "inset_angle", "on_shadow_angle", "on_inset_angle"]) { const n = ucpCssNum(c[key]); data[key] = n != null ? Math.max(0, Math.min(360, n)) : UCP_ANGLE_DEFAULT; }
+    for (const key of ["shadow_even", "inset_even", "on_shadow_even", "on_inset_even"]) data[key] = ucpTrue(c[key]);
+    for (const key of ["shadow_opacity", "inset_opacity", "on_shadow_opacity", "on_inset_opacity"]) { const n = ucpCssNum(c[key]); data[key] = n != null ? Math.max(0, Math.min(100, n)) : UCP_SHADOW_OPACITY_DEFAULT; }
     {}
     {}
     if (c.card_type === "updates") { data.up_show_versions ??= true; data.up_sources ??= c.up_platform ? [c.up_platform] : ["marketplace"]; }
@@ -1195,6 +1504,10 @@ class UltimateCardEditor extends HTMLElement {
     if (value.card_type != null) value.card_type = ucpTypeId(value.card_type);
     if (value.card_style != null) value.card_style = ucpStyleId(value.card_style);
     const old = this._config;
+    // Wird ein Winkel verstellt, während "gleichmäßig" aktiv ist, wird "gleichmäßig" ausgeschaltet
+    for (const [angle, even] of [["shadow_angle", "shadow_even"], ["inset_angle", "inset_even"]]) {
+      if (value[even] && value[angle] !== undefined && Number(value[angle]) !== (ucpCssNum(old[angle]) ?? UCP_ANGLE_DEFAULT)) value[even] = false;
+    }
     const type = ucpType(value.card_type ?? old.card_type);
     if (type === old.card_type && value.card_style !== undefined && (value.card_style || "default") !== (old.card_style || "default")) {
       this._styleChange(old, value.card_style || "default");
@@ -1214,6 +1527,9 @@ class UltimateCardEditor extends HTMLElement {
           fieldValue = Object.fromEntries(Object.entries(fieldValue).filter(([, v]) => v !== undefined && v !== null && v !== ""));
           if (!Object.keys(fieldValue).length) fieldValue = undefined;
         }
+        if (/^(on_)?(shadow|inset)_angle$/.test(name) && Number(fieldValue) === UCP_ANGLE_DEFAULT) fieldValue = undefined;
+        if (/^(on_)?(shadow|inset)_even$/.test(name) && !fieldValue) fieldValue = undefined;
+        if (/^(on_)?(shadow|inset)_opacity$/.test(name) && Number(fieldValue) === UCP_SHADOW_OPACITY_DEFAULT) fieldValue = undefined;
         if (fieldValue === undefined || fieldValue === null || fieldValue === "") {
           delete next[name];
         } else {
@@ -1254,10 +1570,12 @@ const UCP_CUSTOM_CSS = `
   :host([data-c-bg]) ha-card { background-color: var(--c-bgc) !important; background-image: var(--c-bgi, none) !important; }
   :host([data-c-border]) ha-card { border: var(--c-bw, 1px) var(--c-bs, solid) var(--c-bc, var(--divider-color, currentColor)) !important; }
   :host([data-c-shadow]) ha-card { box-shadow: var(--c-shadow) !important; }
+  :host([data-c-br]) ha-card { border-radius: var(--c-br) !important; }
 `;
 const UCP_BORDER_STYLES = { solid: "Solid", dashed: "Dashed", dotted: "Dotted", double: "Double", groove: "Groove", ridge: "Ridge", none: "No border" };
 const UCP_CUSTOM_TEXT = ["bg_color", "border_color", "border_width", "shadow_size", "shadow_angle", "shadow_opacity", "shadow_color",
-  "inset_size", "inset_angle", "inset_opacity", "inset_color"];
+  "inset_size", "inset_angle", "inset_opacity", "inset_color",
+  "on_shadow_size", "on_shadow_angle", "on_shadow_opacity", "on_shadow_color", "on_inset_size", "on_inset_angle", "on_inset_opacity", "on_inset_color"];
 const UCP_CUSTOM_KEYS = [...UCP_CUSTOM_TEXT, "border_style"];
 const ucpCssNum = (value) => { const text = String(value ?? "").trim().replace(",", "."); const n = Number(text); return text !== "" && Number.isFinite(n) ? n : null; };
 const ucpCssColor = (value) => ucpColorValue(value);
@@ -1269,10 +1587,11 @@ const ucpBgValue = (value) => {
 };
 // Statusfarben (an/aus) für Karte, Icon, Name und State
 
-const UCP_STATUS_KEYS = [...["card", "icon", "name", "state", "border"].flatMap((part) => [part + "_color_on", part + "_color_off"]), "card_shadow_on", "card_shadow_off"];
+const UCP_STATUS_KEYS = [...["card", "icon", "name", "state", "border"].flatMap((part) => [part + "_color_on", part + "_color_off"]), "card_shadow_on", "card_shadow_off",
+  ...["shadow", "inset"].flatMap((p) => ["size", "angle", "opacity", "color", "even"].map((k) => "on_" + p + "_" + k))];
 // Eigene Styling-Presets (pro HA-Benutzer gespeichert). Zurückgesetzt wird beim Style-Wechsel: Farben, Hintergrund, Rahmen, Schatten, Status-Farben
 const UCP_RESET_KEYS = ["title_color", "state_color", "title_icon_color", "bg_color", "border_color", "border_width", "border_style",
-  "shadow_size", "shadow_angle", "shadow_opacity", "shadow_color", "inset_size", "inset_angle", "inset_opacity", "inset_color", ...UCP_STATUS_KEYS];
+  "shadow_size", "shadow_angle", "shadow_opacity", "shadow_color", "shadow_even", "inset_size", "inset_angle", "inset_opacity", "inset_color", "inset_even", ...UCP_STATUS_KEYS];
 const UCP_PRESET_KEYS = [...UCP_RESET_KEYS, "title_font_size", "state_font_size", "title_icon_size"];
 const UCP_PRESET_STORE = "ucp_presets";
 const ucpPick = (c, keys) => Object.fromEntries(keys.filter((key) => String(c[key] ?? "").trim() !== "").map((key) => [key, String(c[key]).trim()]));
@@ -1312,8 +1631,10 @@ function ucpDialog({ title, text, input, buttons }) {
   });
 }
 // Statusfarben der Hülle (wrapper): Status-Entität (Standard: Entität der eingebetteten Karte), Hintergrund, Rahmen und Schatten je an/aus
-const ucpWrapStatusRows = () => [{ name: "status_entity", selector: { entity: {} } }, ucpGrid(ucpText("card_color_on"), ucpText("card_color_off")),
-  ucpGrid(ucpText("border_color_on"), ucpText("border_color_off")), ucpGrid(ucpText("card_shadow_on"), ucpText("card_shadow_off"))];
+const ucpWrapStatusRows = () => [{ name: "status_entity", selector: { entity: {} } }, ucpColor("card_color_on", { gradient: true }),
+  ucpColor("border_color_on"), 
+  ucpGroup("Outer shadow (on)", [ucpBool("on_shadow_even"), ucpText("on_shadow_size"), ucpAngle("on_shadow_angle"), ucpOpacity("on_shadow_opacity"), ucpColor("on_shadow_color", { alpha: false })]),
+  ucpGroup("Inner shadow (on)", [ucpBool("on_inset_even"), ucpText("on_inset_size"), ucpAngle("on_inset_angle"), ucpOpacity("on_inset_opacity"), ucpColor("on_inset_color", { alpha: false })])]; // "aus" = normales Styling (Doppelung entfernt); alte *_off-Werte im YAML gelten weiter
 
 // Status-Stil einer Zusatzinformation: Hintergrund/Schatten je nach an/aus der zugehörigen Entität
 function ucpStatStyle(settings, type, state) {
@@ -1341,11 +1662,12 @@ function ucpIsOn(type, state) {
   return true;
 }
 // Schatten: Größe = Unschärfe in px (Versatz halb so groß), Winkel in Grad (0° = oben, 90° = rechts, 180° = unten), Deckkraft in %
-function ucpShadowPart(size, angle, opacity, color, inset) {
+const ucpTrue = (v) => v === true || v === "true";
+function ucpShadowPart(size, angle, opacity, color, inset, even) {
   const sz = ucpCssNum(size);
   if (sz == null || sz <= 0) return "";
   const a = (ucpCssNum(angle) ?? 180) * Math.PI / 180, d = sz / 2;
-  const dx = Math.round(Math.sin(a) * d * 10) / 10, dy = Math.round(-Math.cos(a) * d * 10) / 10;
+  const dx = even ? 0 : Math.round(Math.sin(a) * d * 10) / 10, dy = even ? 0 : Math.round(-Math.cos(a) * d * 10) / 10;
   const o = Math.max(0, Math.min(100, ucpCssNum(opacity) ?? 30));
   return (inset ? "inset " : "") + dx + "px " + dy + "px " + sz + "px color-mix(in srgb, " + (ucpCssColor(color) || "#000") + " " + o + "%, transparent)";
 }
@@ -1359,8 +1681,8 @@ function ucpCustomVars(host, c) {
   // Theme-Variable ohne Wert (nicht im Theme vorhanden): normaler Kartenhintergrund statt transparent
   const withFallback = (v, fb) => isVar && /^var\(\s*--[\w-]+\s*\)$/.test(v) ? v.replace(/\)$/, ", " + fb + ")") : v;
   set("--c-bgc", grad ? "var(--u-bg)" : withFallback(bg, "var(--u-bg)")); set("--c-bgi", grad ? bg : isVar ? withFallback(bg, "none") : ""); set("--c-bc", bc); set("--c-bw", bw != null && bw >= 0 ? bw + "px" : ""); set("--c-bs", bs);
-  const parts = [ucpShadowPart(c.shadow_size, c.shadow_angle, c.shadow_opacity, c.shadow_color, false),
-    ucpShadowPart(c.inset_size, c.inset_angle, c.inset_opacity, c.inset_color, true)].filter(Boolean);
+  const parts = [ucpShadowPart(c.shadow_size, c.shadow_angle, c.shadow_opacity, c.shadow_color, false, ucpTrue(c.shadow_even)),
+    ucpShadowPart(c.inset_size, c.inset_angle, c.inset_opacity, c.inset_color, true, ucpTrue(c.inset_even))].filter(Boolean);
   const shadowSet = ucpCssNum(c.shadow_size) != null || ucpCssNum(c.inset_size) != null;
   // Vollständiger Schatten für den Status (an/aus): CSS-Wert (box-shadow) oder Theme-Variable; ersetzt Schatten außen/innen
   const fullText = String(c.shadow_full ?? "").trim();
@@ -1594,6 +1916,7 @@ class UltimateCardPackage extends HTMLElement {
       const value = c[part + "_color_" + status];
       if (String(value ?? "").trim()) eff[target] = value;
     }
+    if (status === "on") for (const p of ["shadow", "inset"]) if (String(c["on_" + p + "_size"] ?? "").trim()) for (const k of ["size", "angle", "opacity", "color", "even"]) eff[p + "_" + k] = c["on_" + p + "_" + k];
     if (status && String(c["card_shadow_" + status] ?? "").trim()) eff.shadow_full = c["card_shadow_" + status];
     this._effConfig = eff;
     for (const [key, name] of [["title_color", "--title-color"], ["title_icon_color", "--title-icon-color"], ["al_color", "--al-color"], ["state_color", "--state-color"]]) {
@@ -1609,14 +1932,36 @@ class UltimateCardPackage extends HTMLElement {
     for (const el of [this, this._bar, this._energyCard]) {
       if (el) for (const [name, on] of Object.entries(flags)) el.toggleAttribute(name, on);
     }
+    this._brSync();
+  }
+  // Eigener Rahmen: Der äußere Radius wird um die Rahmenstärke vergrößert, damit der Innenrand den Radius der Karte behält (statt eckig zu werden)
+  _brSync() {
+    const c = this._effConfig ?? this._config, bw = ucpCssNum(c.border_width), w = bw != null && bw >= 0 ? bw : 1;
+    const active = this.hasAttribute("data-c-border") && c.border_style !== "none" && w > 0;
+    const key = [active, w, c.card_style].join("|");
+    if (key === this._brKey) return;
+    this._brKey = key;
+    requestAnimationFrame(() => {
+      const card = this._body?.querySelector("ha-card");
+      if (!card) { this._brKey = null; return; }
+      this.removeAttribute("data-c-br");
+      this.style.removeProperty("--c-br");
+      if (!active) return;
+      const raw = getComputedStyle(card).borderTopLeftRadius, r = parseFloat(raw);
+      if (Number.isFinite(r) && !/%/.test(raw)) { this.style.setProperty("--c-br", (r + w) + "px"); this.setAttribute("data-c-br", ""); }
+    });
   }
   get _state() { return this._hass?.states?.[this._config?.entity]; }
 
   setConfig(config) {
+    // Style-Hülle: die eingebettete Karte bleibt erhalten, solange sich ihre Konfiguration nicht ändert (kein Neuladen der Vorschau bei Style-Änderungen)
+    const keepWrap = this._wrapShell === "wrap" && this._config?.card_type === "wrapper";
+    globalThis.__ucpSid ??= 0; this._sid ??= ++globalThis.__ucpSid;
     this._config = ucpConfig(config);
+    this._ptReady = false;
     this.setAttribute("data-card-style", this._config.card_style || "default");
     this._applyColors();
-    this._wrapShell = this._wrapEl = this._wrapKey = this._wrapToken = null;
+    if (!(keepWrap && this._config.card_type === "wrapper")) this._wrapShell = this._wrapEl = this._wrapKey = this._wrapToken = null;
     this._markup = null;
     this._render();
   }
@@ -1624,6 +1969,7 @@ class UltimateCardPackage extends HTMLElement {
   set hass(hass) {
     ucpSetLang(hass); ucpAttach(this);
     this._hass = hass;
+    ucpPopupTrigger(this, hass);
     if (this._onOffStatus() !== this._statusKey) this._applyColors();
     this._render();
   }
@@ -1767,6 +2113,7 @@ class UltimateCardPackage extends HTMLElement {
     // Größenänderung der eingebetteten Karte (z. B. nach dem Laden): Skalierung neu berechnen, damit der Name nicht kurz auf der Zahl sitzt
     if (!this._wrapRO && typeof ResizeObserver === "function") this._wrapRO = new ResizeObserver(() => { this._sizeKey = null; this._wrapSize(); });
     if (this._wrapRO && this._wrapROEl !== inner) { this._wrapRO.disconnect(); this._wrapRO.observe(inner); this._wrapROEl = inner; this._roChild = null; }
+    if (this._wrapRO) this._wrapRO.observe(this);   // Zellenhöhe/-breite: bei Änderung neu berechnen (mehrfaches observe ist wirkungslos)
     // Eigener Name (optional) über der eingebetteten Karte, unabhängig von deren Status-Schriftgröße
     const tt = this._body.querySelector(".ucp-wrap-title");
     if (tt) {
@@ -1800,6 +2147,24 @@ class UltimateCardPackage extends HTMLElement {
         inner.innerHTML = '<div style="padding:12px;opacity:.7">' + ucpEscape(ucpT("No wrapped card configured.")) + "</div>";
         return;
       }
+      // Der Karten-Editor von Home Assistant erzeugt die Vorschau bei jeder Änderung neu (neue Instanz, die alte wird erst danach entfernt):
+      // die schon aufgebaute eingebettete Karte wird von der vorigen Vorschau übernommen, statt sie neu zu bauen. Das Dashboard selbst wird nie angetastet.
+      const list = (globalThis.__ucpWrapCache ??= new Map()).get(key) ?? [];
+      const live = list.filter((e) => e.owner !== this && e.owner?.isConnected);
+      const hit = this._skipCache ? null : list.find((e) => e.owner !== this && e.el && (!e.owner?.isConnected || e.owner._previewLike));
+      this._skipCache = false;
+      if (hit) {
+        const old = hit.owner;
+        hit.owner = this; this._previewLike = true;
+        if (this._hass) hit.el.hass = this._hass;
+        inner.replaceChildren(hit.el);
+        this._wrapEl = hit.el;
+        for (const ms of [400, 1500]) setTimeout(() => { if (this._wrapToken === token) { this._sizeKey = null; this._wrapSize(); } }, ms);
+        if (old && old !== this) setTimeout(() => { if (old.isConnected && old._wrapEl === hit.el && hit.el.parentNode !== old._body?.querySelector(".ucp-wrap-inner")) { old._previewLike = false; old._skipCache = true; old._wrapKey = null; old._wrapEl = null; old._render(); } }, 700);
+        this._wrapTighten();
+        return;
+      }
+      this._previewLike = live.length > 0;
       (async () => {
         const helpers = await window.loadCardHelpers?.();
         if (!helpers) throw new Error("loadCardHelpers");
@@ -1808,6 +2173,13 @@ class UltimateCardPackage extends HTMLElement {
         if (this._hass) element.hass = this._hass;
         inner.replaceChildren(element);
         this._wrapEl = element;
+        const cache = globalThis.__ucpWrapCache ??= new Map();
+        const entries = (cache.get(key) ?? []).filter((e) => e.owner?.isConnected || e.owner === this);
+        entries.push({ el: element, owner: this });
+        cache.set(key, entries.slice(-4));
+        if (cache.size > 20) cache.delete(cache.keys().next().value);
+        // Fremdkarten rendern oft verzögert (Lazy-Load, Zustände kommen nach dem Start): Skalierung nach dem Aufbau mehrfach neu messen
+        for (const ms of [400, 1500, 4000, 9000]) setTimeout(() => { if (this._wrapToken === token) { this._sizeKey = null; this._wrapSize(); } }, ms);
       })().catch((error) => {
         if (this._wrapToken === token) inner.innerHTML = '<div style="padding:12px;opacity:.7">' + ucpEscape(ucpT("Card could not be created:") + " " + (error?.message || "")) + "</div>";
       });
@@ -1818,14 +2190,20 @@ class UltimateCardPackage extends HTMLElement {
 
   // Innenabstand der eingebetteten Home-Assistant-Karte (.card-content) verringern; die Karte zeichnet ihren Inhalt neu, daher als Stylesheet in ihrer Shadow-DOM
   _wrapSize() {
+   
     const c = this._config, card = this._body?.querySelector("ha-card.ucp-wrap"), inner = this._body?.querySelector(".ucp-wrap-inner");
     if (!card || !inner) return;
     const child = inner.firstElementChild;
     if (this._wrapRO && child && this._roChild !== child) { this._wrapRO.observe(child); this._roChild = child; }
     const sc = Number(c.wrapper_scale), s = Number.isFinite(sc) && sc > 0 ? Math.max(0.3, Math.min(8, sc / 100)) : 1;
     const mw = Number(c.wrapper_max_width), mh = Number(c.wrapper_min_height);
-    const keep = c.wrapper_scale_mode === "fixed" && s !== 1;
+    const keep = false; // Modus "Zellengröße beibehalten" entfernt: nur noch Zoom (Zelle wächst mit)
     const key = [s, c.wrapper_aspect, mw, mh, c.wrapper_valign, keep, child ? 1 : 0].join("|");
+    if (keep && child && this._sizeKey === key && this._sizeChild === child && Date.now() - (this._sigAt || 0) > 1000) {
+      // Inhalt der eingebetteten Karte hat sich geändert (z. B. nach dem Neustart "Nicht verfügbar" -> Wert): neu messen
+      this._sigAt = Date.now();
+      if (this._inkSig(child) !== this._sizeSig) this._sizeKey = null;
+    }
     if (this._sizeKey === key && this._sizeChild === child) return;
     this._sizeKey = key; this._sizeChild = child;
     this.style.maxWidth = mw > 0 ? mw + "px" : "";
@@ -1834,60 +2212,44 @@ class UltimateCardPackage extends HTMLElement {
     const asp = c.wrapper_aspect && c.wrapper_aspect !== "auto" ? c.wrapper_aspect : "";
     card.style.aspectRatio = asp;
     card.style.minHeight = mh > 0 ? mh + "px" : "";
-    const fixed = !!asp || mh > 0 || keep;
+    // "Zelle vergrößern" (ohne feste Zellengröße): Die Karte wächst mit ihrem Inhalt (auch skaliert), füllt aber mindestens die Zelle; sie wird nicht auf eine von außen vorgegebene Höhe gedrückt
+    card.style.height = keep ? "" : "auto";
+    if (!keep && !(mh > 0)) card.style.minHeight = "100%";
+    const va = false; // vertikale Ausrichtung entfernt
+    const fixed = !!asp || mh > 0 || keep || va;
     card.style.display = fixed ? "flex" : "";
     card.style.flexDirection = fixed ? "column" : "";
-    card.style.justifyContent = keep ? "flex-start" : c.wrapper_valign === "center" ? "center" : c.wrapper_valign === "bottom" ? "flex-end" : "";
+    card.style.justifyContent = keep || va ? "flex-start" : c.wrapper_valign === "center" ? "center" : c.wrapper_valign === "bottom" ? "flex-end" : "";
     card.style.boxSizing = "border-box";
     if (!keep) this._reportEff(1, 1);
-    for (const k of ["zoom", "transform", "width", "marginLeft", "transformOrigin", "marginTop", "marginBottom", "flex", "minHeight", "overflow", "display", "alignItems", "justifyContent"]) inner.style[k] = "";
-    if (child) for (const k of ["transform", "width", "transformOrigin", "flex"]) child.style[k] = "";
-    if (s === 1) return;
-    if (keep) {
-      // Bereich unter dem Namen: Karte wird dort mittig vergrößert und an dessen Rändern abgeschnitten (Name bleibt frei)
-      inner.style.flex = "1 1 auto"; inner.style.minHeight = "0"; inner.style.overflow = "hidden";
-      inner.style.display = "flex"; inner.style.alignItems = "center"; inner.style.justifyContent = "center";
-      if (child) {
-        // Obergrenze: der sichtbare Text (nicht der Kartenrand) füllt höchstens den Bereich unter dem Namen
-        child.style.flex = "0 0 auto"; child.style.width = "100%";
-        const ink = () => {
-          let top = Infinity, bottom = -Infinity, left = Infinity, right = -Infinity;
-          const walk = (n, depth) => {
-            if (depth > 40) return;
-            if (n.nodeType === 3) {
-              if (!n.nodeValue.trim()) return;
-              const rg = document.createRange(); rg.selectNodeContents(n);
-              const b = rg.getBoundingClientRect();
-              if (b.width > 0 && b.height > 0) { top = Math.min(top, b.top); bottom = Math.max(bottom, b.bottom); left = Math.min(left, b.left); right = Math.max(right, b.right); }
-              return;
-            }
-            if (n.nodeType !== 1 && n.nodeType !== 11) return;
-            if (n.shadowRoot) walk(n.shadowRoot, depth + 1);
-            for (const ch of n.childNodes) walk(ch, depth + 1);
-          };
-          try { walk(child, 0); } catch { /* Messung nicht möglich */ }
-          if (!(bottom > top && right > left)) return null;
-          const box = child.getBoundingClientRect();
-          return { w: right - left, h: bottom - top, dx: (left + right) / 2 - (box.left + box.right) / 2, dy: (top + bottom) / 2 - (box.top + box.bottom) / 2 };
-        };
-        // Obergrenze: der sichtbare Text (nicht der Kartenrand) füllt höchstens den Bereich unter dem Namen
-        const area = inner.getBoundingClientRect();
-        const m1 = ink();
-        let es = s, dx = 0, dy = 0;
-        if (m1) {
-          es = Math.min(s, area.height / m1.h, area.width / m1.w);
-          child.style.width = (100 / es) + "%";   // Lage des Texts hängt von der Breite ab (z. B. rechtsbündig): nach der Breitenänderung neu messen
-          const m2 = ink() || m1;
-          dx = m2.dx; dy = m2.dy;
-        } else child.style.width = (100 / es) + "%";
-        this._reportEff(es, s);
-        child.style.transformOrigin = "center center";
-        child.style.transform = "translate(" + (-dx * es) + "px," + (-dy * es) + "px) scale(" + es + ")";
-      }
-      return;
+    for (const k of ["zoom", "transform", "width", "marginLeft", "transformOrigin", "marginTop", "marginBottom", "flex", "minHeight", "overflow", "display", "flexDirection", "alignItems", "justifyContent"]) inner.style[k] = "";
+    if (child) for (const k of ["transform", "width", "transformOrigin", "flex", "height"]) child.style[k] = "";
+    // Zentriert/Unten: Der Bereich der eingebetteten Karte behält seine Größe (Name oben, Zusatzinfos unten); die Karte selbst sitzt darin mittig bzw. unten ("safe": läuft sie über, bleibt sie oben statt oben abgeschnitten zu werden)
+    if (!keep) inner.style.flex = "1 0 auto";
+    // Skaliert oder zentriert/unten: die eingebettete Karte nimmt ihre Inhaltshöhe (bei "Oben" ohne Skalierung füllt sie wie bisher die Zelle); so ist die Größe in allen drei Ausrichtungen gleich
+    if (!keep && child && (va || s !== 1)) child.style.height = "auto";
+    if (va) {
+      inner.style.display = "flex"; inner.style.flexDirection = "column";
+      inner.style.justifyContent = c.wrapper_valign === "center" ? "safe center" : "safe flex-end";
+      if (child) child.style.flex = "0 0 auto";
     }
+    if (s === 1) return;
     if (globalThis.CSS?.supports?.("zoom", "1")) inner.style.zoom = String(s);
     else { inner.style.transformOrigin = "top left"; inner.style.transform = "scale(" + s + ")"; inner.style.width = (100 / s) + "%"; }
+  }
+
+  // Sichtbarer Text der eingebetteten Karte (auch in Shadow-DOMs) als Kennung: ändert er sich, muss die Skalierung neu berechnet werden
+  _inkSig(root) {
+    let t = "";
+    const walk = (n, d) => {
+      if (d > 40 || t.length > 2000) return;
+      if (n.nodeType === 3) { t += n.nodeValue.trim() + "|"; return; }
+      if (n.nodeType !== 1 && n.nodeType !== 11) return;
+      if (n.shadowRoot) walk(n.shadowRoot, d + 1);
+      for (const ch of n.childNodes) walk(ch, d + 1);
+    };
+    try { walk(root, 0); } catch { /* keine Messung */ }
+    return t;
   }
 
   _effKey() { const c = this._config; return JSON.stringify([c.wrapped_card, c.name, c.wrapper_scale_mode, c.title_font_size, c.name_gap]); }
@@ -1925,6 +2287,9 @@ class UltimateCardPackage extends HTMLElement {
     if (!root) return;
     const pad = Number(this._config.wrapper_padding);
     const px = Number.isFinite(pad) ? Math.max(0, Math.min(32, pad)) : 4;
+    // Karten ohne .card-content (z. B. Sensor mit Graph): der Abstand wird ersatzweise am Rahmen um die eingebettete Karte gesetzt (nur wenn er ausdrücklich eingestellt ist)
+    { const innerEl = this._body?.querySelector(".ucp-wrap-inner"); const explicit = this._config.wrapper_padding !== undefined && this._config.wrapper_padding !== "" && this._config.wrapper_padding !== null;
+      if (innerEl) { const none = !root.querySelector(".card-content"); innerEl.style.paddingTop = innerEl.style.paddingBottom = none && explicit ? px + "px" : ""; } }
     if (this._wrapSheet?.root === root) { if (this._wrapSheet.px === px) return; }
     try {
       const sheet = this._wrapSheet?.root === root ? this._wrapSheet.sheet : new CSSStyleSheet();
