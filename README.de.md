@@ -89,9 +89,11 @@ In der Gruppe **Größe** kannst du die eingebettete Karte skalieren, zum Beispi
 
 | Feld | YAML | Bedeutung |
 |---|---|---|
-| **Skalierung (%)** | `wrapper_scale` | 30–800, Standard 100. Der Inhalt wird vergrößert (Zoom) und die Zelle wächst mit (sie braucht mehr Zeilen). Feinabstimmungen der eingebetteten Karte selbst sind mit card_mod/UIX an dieser Karte möglich. |
+| **Skalierung (%)** | `wrapper_scale` | 30–800, Standard 100. |
+| **Skalierung wirkt auf** | `wrapper_scale_mode` | `layout` (Standard): Die Zelle wächst mit dem Inhalt und braucht mehr Zeilen. `fixed`: Die Zelle behält die im Layout-Tab eingestellte Größe; der sichtbare Text wird mittig im Bereich unter dem Namen vergrößert, höchstens so weit, wie er hineinpasst. Der Wert ist eine Obergrenze; das Feldlabel zeigt den wirksamen Wert. |
 | **Seitenverhältnis** | `wrapper_aspect` | `auto`, `1 / 1`, `4 / 3`, `3 / 2`, `16 / 9`, `2 / 1`. |
 | **Maximale Breite / Mindesthöhe** | `wrapper_max_width`, `wrapper_min_height` | In px, 0 = aus. |
+| **Vertikale Ausrichtung** | `wrapper_valign` | `top`, `center`, `bottom` (bei fester Höhe). |
 | **Name** | `name`, `name_align`, `title_font_size`, `title_color`, `name_gap` | Eigener Name über der Karte (Ausrichtung `left`/`center`/`right`, Größe in px, Abstand darunter in px, Standard 8). Der Name wird nicht mitskaliert. |
 
 Für unterschiedliche Größen von Name und Status blendest du den Namen in der eingebetteten Karte aus und nutzt den eigenen Namen der Style Card.
@@ -102,7 +104,8 @@ card_style: morph-metal
 name: Innentemperatur
 name_align: center
 title_font_size: 16
-wrapper_scale: 150
+wrapper_scale: 400
+wrapper_scale_mode: fixed
 wrapped_card:
   type: tile
   entity: sensor.innentemperatur

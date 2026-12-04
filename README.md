@@ -89,9 +89,11 @@ In the group **Size** you can scale the embedded card, for example to show a lar
 
 | Field | YAML | Meaning |
 |---|---|---|
-| **Scale (%)** | `wrapper_scale` | 30–800, default 100. The content is zoomed and the cell grows with it (it needs more rows). Fine adjustments of the embedded card itself are possible with card_mod/UIX on that card. |
+| **Scale (%)** | `wrapper_scale` | 30–800, default 100. |
+| **Scaling** | `wrapper_scale_mode` | `layout` (default): the cell grows with the content and needs more rows. `fixed`: the cell keeps the size set in the layout tab; the visible text is enlarged in the middle of the area below the name, at most as far as it fits. The value is an upper limit; the field label shows the effective value. |
 | **Aspect ratio** | `wrapper_aspect` | `auto`, `1 / 1`, `4 / 3`, `3 / 2`, `16 / 9`, `2 / 1`. |
 | **Maximum width / Minimum height** | `wrapper_max_width`, `wrapper_min_height` | In px, 0 = off. |
+| **Vertical alignment** | `wrapper_valign` | `top`, `center`, `bottom` (with a fixed height). |
 | **Name** | `name`, `name_align`, `title_font_size`, `title_color`, `name_gap` | Own name above the card (alignment `left`/`center`/`right`, size in px, space below in px, default 8). The name is not scaled. |
 
 To get different sizes for name and state, hide the name inside the embedded card and use the own name of the Style Card.
@@ -102,7 +104,8 @@ card_style: morph-metal
 name: Indoor temperature
 name_align: center
 title_font_size: 16
-wrapper_scale: 150
+wrapper_scale: 400
+wrapper_scale_mode: fixed
 wrapped_card:
   type: tile
   entity: sensor.indoor_temperature

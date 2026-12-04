@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.4.1 (beta)
+
+- Fix: version 0.4.0 changed how embedded cards fill their grid cell, so cards in existing dashboards could overlap or be cut off. The sizing behavior of 0.3.1 is restored, including the scaling mode **Keep the cell size** and **Vertical alignment**. All other changes of 0.4.0 stay. **If you installed 0.4.0, please update.**
+
 ## 0.4.0 (beta)
 
 - New: **color field** for all colors in the Styling area: theme color chips, color picker with opacity, **gradients** (linear/radial, with transparency, with presets) for background and card (on), text mode for any CSS value, reset button. Values are still stored as plain CSS.
@@ -7,7 +11,6 @@
 - Status colors: only the **on** state is set there (off = normal styling). **Shadow (on)** is set with the same fields as the normal shadows (outer and inner); the CSS text field is gone, an old `card_shadow_on` in YAML keeps working. The unused "off" fields were removed (old YAML values still apply).
 - The border now follows the card radius (concentric corners). Border width empty = default border, 0 = no border.
 - **Vertical padding** works for every embedded card (also those without their own content area, such as the sensor card) and now sits next to **Name font size**.
-- **Size** simplified: scaling is now a plain zoom, the cell grows with the content. Removed: the mode **Keep the cell size** and **Vertical alignment** (they were unreliable with cards such as the sensor card with graph; use card_mod/UIX on the embedded card for fine adjustments). Old `wrapper_scale_mode` and `wrapper_valign` values in YAML are ignored.
 - The heading **Card-specific settings** is gone for the Style Card; **Size** stands on its own.
 - Style change: if the card has its own styling values, a dialog offers **Keep my values**, **Reset values**, **Save as preset and reset** or **Cancel**.
 - Fix: saved custom presets now appear in the **Style** drop-down (the list was built before the presets were loaded).

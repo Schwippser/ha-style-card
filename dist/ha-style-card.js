@@ -224,7 +224,8 @@ const UCP_CARDS = {
     label: "Style wrapper (other cards)",
     defaults: { wrapper_padding: 4, wrapped_card: { type: "energy-date-selection" } },
     schema: () => [ucpGroup("Size", [ucpGrid(ucpNumber("wrapper_scale", { min: 30, max: 800, step: 5, unit_of_measurement: "%" }), ucpSelect("wrapper_aspect", { auto: "Auto", "1 / 1": "1:1", "4 / 3": "4:3", "3 / 2": "3:2", "16 / 9": "16:9", "2 / 1": "2:1" })),
-        ucpGrid(ucpNumber("wrapper_max_width", { min: 0, max: 2000, step: 10, unit_of_measurement: "px" }), ucpNumber("wrapper_min_height", { min: 0, max: 1500, step: 10, unit_of_measurement: "px" }))])], // das YAML-Feld der eingebetteten Karte steht außerhalb des Formulars (UltimateCardEditor._renderWrapEditor)
+        ucpGrid(ucpNumber("wrapper_max_width", { min: 0, max: 2000, step: 10, unit_of_measurement: "px" }), ucpNumber("wrapper_min_height", { min: 0, max: 1500, step: 10, unit_of_measurement: "px" })),
+        ucpSelect("wrapper_scale_mode", { layout: "Enlarge the cell", fixed: "Keep the cell size" }), ucpSelect("wrapper_valign", { top: "Top", center: "Centered", bottom: "Bottom" })])], // das YAML-Feld der eingebetteten Karte steht außerhalb des Formulars (UltimateCardEditor._renderWrapEditor)
   },
   
 };
@@ -2190,14 +2191,13 @@ class UltimateCardPackage extends HTMLElement {
 
   // Innenabstand der eingebetteten Home-Assistant-Karte (.card-content) verringern; die Karte zeichnet ihren Inhalt neu, daher als Stylesheet in ihrer Shadow-DOM
   _wrapSize() {
-   
     const c = this._config, card = this._body?.querySelector("ha-card.ucp-wrap"), inner = this._body?.querySelector(".ucp-wrap-inner");
     if (!card || !inner) return;
     const child = inner.firstElementChild;
     if (this._wrapRO && child && this._roChild !== child) { this._wrapRO.observe(child); this._roChild = child; }
     const sc = Number(c.wrapper_scale), s = Number.isFinite(sc) && sc > 0 ? Math.max(0.3, Math.min(8, sc / 100)) : 1;
     const mw = Number(c.wrapper_max_width), mh = Number(c.wrapper_min_height);
-    const keep = false; // Modus "Zellengröße beibehalten" entfernt: nur noch Zoom (Zelle wächst mit)
+    const keep = c.wrapper_scale_mode === "fixed" && s !== 1;
     const key = [s, c.wrapper_aspect, mw, mh, c.wrapper_valign, keep, child ? 1 : 0].join("|");
     if (keep && child && this._sizeKey === key && this._sizeChild === child && Date.now() - (this._sigAt || 0) > 1000) {
       // Inhalt der eingebetteten Karte hat sich geändert (z. B. nach dem Neustart "Nicht verfügbar" -> Wert): neu messen
@@ -2212,28 +2212,59 @@ class UltimateCardPackage extends HTMLElement {
     const asp = c.wrapper_aspect && c.wrapper_aspect !== "auto" ? c.wrapper_aspect : "";
     card.style.aspectRatio = asp;
     card.style.minHeight = mh > 0 ? mh + "px" : "";
-    // "Zelle vergrößern" (ohne feste Zellengröße): Die Karte wächst mit ihrem Inhalt (auch skaliert), füllt aber mindestens die Zelle; sie wird nicht auf eine von außen vorgegebene Höhe gedrückt
-    card.style.height = keep ? "" : "auto";
-    if (!keep && !(mh > 0)) card.style.minHeight = "100%";
-    const va = false; // vertikale Ausrichtung entfernt
-    const fixed = !!asp || mh > 0 || keep || va;
+    const fixed = !!asp || mh > 0 || keep;
     card.style.display = fixed ? "flex" : "";
     card.style.flexDirection = fixed ? "column" : "";
-    card.style.justifyContent = keep || va ? "flex-start" : c.wrapper_valign === "center" ? "center" : c.wrapper_valign === "bottom" ? "flex-end" : "";
+    card.style.justifyContent = keep ? "flex-start" : c.wrapper_valign === "center" ? "center" : c.wrapper_valign === "bottom" ? "flex-end" : "";
     card.style.boxSizing = "border-box";
     if (!keep) this._reportEff(1, 1);
-    for (const k of ["zoom", "transform", "width", "marginLeft", "transformOrigin", "marginTop", "marginBottom", "flex", "minHeight", "overflow", "display", "flexDirection", "alignItems", "justifyContent"]) inner.style[k] = "";
-    if (child) for (const k of ["transform", "width", "transformOrigin", "flex", "height"]) child.style[k] = "";
-    // Zentriert/Unten: Der Bereich der eingebetteten Karte behält seine Größe (Name oben, Zusatzinfos unten); die Karte selbst sitzt darin mittig bzw. unten ("safe": läuft sie über, bleibt sie oben statt oben abgeschnitten zu werden)
-    if (!keep) inner.style.flex = "1 0 auto";
-    // Skaliert oder zentriert/unten: die eingebettete Karte nimmt ihre Inhaltshöhe (bei "Oben" ohne Skalierung füllt sie wie bisher die Zelle); so ist die Größe in allen drei Ausrichtungen gleich
-    if (!keep && child && (va || s !== 1)) child.style.height = "auto";
-    if (va) {
-      inner.style.display = "flex"; inner.style.flexDirection = "column";
-      inner.style.justifyContent = c.wrapper_valign === "center" ? "safe center" : "safe flex-end";
-      if (child) child.style.flex = "0 0 auto";
-    }
+    for (const k of ["zoom", "transform", "width", "marginLeft", "transformOrigin", "marginTop", "marginBottom", "flex", "minHeight", "overflow", "display", "alignItems", "justifyContent"]) inner.style[k] = "";
+    if (child) for (const k of ["transform", "width", "transformOrigin", "flex"]) child.style[k] = "";
     if (s === 1) return;
+    if (keep) {
+      // Bereich unter dem Namen: Karte wird dort mittig vergrößert und an dessen Rändern abgeschnitten (Name bleibt frei)
+      inner.style.flex = "1 1 auto"; inner.style.minHeight = "0"; inner.style.overflow = "hidden";
+      inner.style.display = "flex"; inner.style.alignItems = "center"; inner.style.justifyContent = "center";
+      if (child) {
+        // Obergrenze: der sichtbare Text (nicht der Kartenrand) füllt höchstens den Bereich unter dem Namen
+        child.style.flex = "0 0 auto"; child.style.width = "100%";
+        const ink = () => {
+          let top = Infinity, bottom = -Infinity, left = Infinity, right = -Infinity;
+          const walk = (n, depth) => {
+            if (depth > 40) return;
+            if (n.nodeType === 3) {
+              if (!n.nodeValue.trim()) return;
+              const rg = document.createRange(); rg.selectNodeContents(n);
+              const b = rg.getBoundingClientRect();
+              if (b.width > 0 && b.height > 0) { top = Math.min(top, b.top); bottom = Math.max(bottom, b.bottom); left = Math.min(left, b.left); right = Math.max(right, b.right); }
+              return;
+            }
+            if (n.nodeType !== 1 && n.nodeType !== 11) return;
+            if (n.shadowRoot) walk(n.shadowRoot, depth + 1);
+            for (const ch of n.childNodes) walk(ch, depth + 1);
+          };
+          try { walk(child, 0); } catch { /* Messung nicht möglich */ }
+          if (!(bottom > top && right > left)) return null;
+          const box = child.getBoundingClientRect();
+          return { w: right - left, h: bottom - top, dx: (left + right) / 2 - (box.left + box.right) / 2, dy: (top + bottom) / 2 - (box.top + box.bottom) / 2 };
+        };
+        // Obergrenze: der sichtbare Text (nicht der Kartenrand) füllt höchstens den Bereich unter dem Namen
+        const area = inner.getBoundingClientRect();
+        const m1 = ink();
+        let es = s, dx = 0, dy = 0;
+        if (m1) {
+          es = Math.min(s, area.height / m1.h, area.width / m1.w);
+          child.style.width = (100 / es) + "%";   // Lage des Texts hängt von der Breite ab (z. B. rechtsbündig): nach der Breitenänderung neu messen
+          const m2 = ink() || m1;
+          dx = m2.dx; dy = m2.dy;
+        } else child.style.width = (100 / es) + "%";
+        this._sizeSig = this._inkSig(child); this._sigAt = Date.now();
+        this._reportEff(es, s);
+        child.style.transformOrigin = "center center";
+        child.style.transform = "translate(" + (-dx * es) + "px," + (-dy * es) + "px) scale(" + es + ")";
+      }
+      return;
+    }
     if (globalThis.CSS?.supports?.("zoom", "1")) inner.style.zoom = String(s);
     else { inner.style.transformOrigin = "top left"; inner.style.transform = "scale(" + s + ")"; inner.style.width = (100 / s) + "%"; }
   }

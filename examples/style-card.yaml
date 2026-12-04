@@ -45,16 +45,17 @@ detail_entities:
   - entity: sensor.energy_total
     value_mode: change      # current (default) | change | mean | min | max
 ---
-# 5) Larger content with an own name (the cell grows with it)
+# 5) Large number in a small tile: own name, scaling that keeps the cell size
 type: custom:ha-style-card
 card_style: morph-metal
 name: Indoor temperature
 name_align: center
-wrapper_scale: 150
+wrapper_scale: 400
+wrapper_scale_mode: fixed
 wrapped_card:
   type: tile
   entity: sensor.indoor_temperature
   name: " "
 grid_options:
   columns: 12
-  rows: 4
+  rows: 3
