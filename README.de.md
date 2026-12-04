@@ -79,6 +79,14 @@ wrapped_card:
 
 Die Styling-Felder heißen `bg_color`, `border_color`, `border_width`, `border_style`, `shadow_size`, `shadow_angle`, `shadow_opacity`, `shadow_color`, `inset_size`, `inset_angle`, `inset_opacity` und `inset_color`. Weitere Beispiele stehen im Ordner `examples`.
 
+### Glaseffekt
+
+In der Gruppe **Hintergrund** (Styling) verwischt der Regler **Unschärfe hinter der Karte** den Bereich hinter der Karte (0-40 px, YAML `blur`). Bei der Style Card entfernt der Schalter **Hintergrund der eingebetteten Karte entfernen** (`wrapper_clear: true`) Hintergrund, Rahmen, Schatten und eigenen Blur der eingebetteten Karte, damit der Rahmen durchscheint. Typischer Glaslook: Verlauf von Weiß 15 % auf 5 % Deckkraft, Unschärfe 20-30 px, ein feiner heller Rand.
+
+- Der Effekt braucht etwas Sichtbares hinter der Karte, zum Beispiel ein Hintergrundbild im Theme (`lovelace-background`). Auf einer einfarbigen Fläche ist der Blur nicht zu sehen.
+- Der Schalter wirkt nur bei eingebetteten Karten, die ihre Fläche mit `ha-card` zeichnen.
+- Themes mit eigenen `ha-card`-Regeln (zum Beispiel card_mod) können den Effekt überdecken.
+
 ### Farbfeld
 
 Alle Farbfelder im Bereich Styling funktionieren gleich: Chips mit Theme-Farben (Primär, Akzent, Erfolg, Warnung, Fehler, Text, Karte), ein Farbwähler mit Deckkraft und ein Textmodus für beliebige CSS-Farben oder Theme-Variablen. Hintergrund, Karte (an) und der Status-Hintergrund bieten zusätzlich **Farbverläufe** (linear oder radial, mit Transparenz, mit einigen Vorlagen). Der Wert wird als normales CSS gespeichert (Hex, `rgba()`, `var(--...)`, `linear-gradient(...)`), von Hand geschriebenes YAML funktioniert also weiter. Schatten bestehen aus Größe, Winkel, Deckkraft-Regler und Farbe; der Schalter **gleichmäßig** legt den Schatten rundherum um die ganze Karte.
@@ -95,6 +103,8 @@ In der Gruppe **Größe** kannst du die eingebettete Karte skalieren, zum Beispi
 | **Maximale Breite / Mindesthöhe** | `wrapper_max_width`, `wrapper_min_height` | In px, 0 = aus. |
 | **Vertikale Ausrichtung** | `wrapper_valign` | `top`, `center`, `bottom` (bei fester Höhe). |
 | **Name** | `name`, `name_align`, `title_font_size`, `title_color`, `name_gap` | Eigener Name über der Karte (Ausrichtung `left`/`center`/`right`, Größe in px, Abstand darunter in px, Standard 8). Der Name wird nicht mitskaliert. |
+
+Die Felder **Skalierung wirkt auf** und **Vertikale Ausrichtung** werden im Editor nicht mehr angezeigt; die YAML-Schlüssel `wrapper_scale_mode` und `wrapper_valign` funktionieren weiter.
 
 Für unterschiedliche Größen von Name und Status blendest du den Namen in der eingebetteten Karte aus und nutzt den eigenen Namen der Style Card.
 

@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.4.2 (beta)
+
+- New: **glass effect**. In the group **Background** the slider **Blur behind the card** (0-40 px) blurs what lies behind the card. For a glass look use a gradient with transparency (for example white 15 % to 5 %) and something visible behind the card, such as a background image.
+- New: switch **Remove background of the embedded card** (Style Card only). It removes background, border, shadow and own blur of the embedded card and of cards nested in it, so the glass shows through. Works for cards that draw their surface with `ha-card`.
+- Changed: with the glass effect (blur or the switch) a gradient is no longer laid over the opaque theme card color, so transparent gradients really are transparent.
+- Fix: embedded custom cards whose script loads late are now built after it is defined (up to 10 s) instead of staying empty until the browser is reloaded.
+- Changed: the fields **Scaling** (`wrapper_scale_mode`) and **Vertical alignment** (`wrapper_valign`) are no longer shown in the editor. They keep working in YAML.
+- Changed: the preset dialog and the check against duplicate preset names were reworked.
+
 ## 0.4.1 (beta)
 
 - Fix: version 0.4.0 changed how embedded cards fill their grid cell, so cards in existing dashboards could overlap or be cut off. The sizing behavior of 0.3.1 is restored, including the scaling mode **Keep the cell size** and **Vertical alignment**. All other changes of 0.4.0 stay. **If you installed 0.4.0, please update.**

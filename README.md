@@ -79,6 +79,14 @@ wrapped_card:
 
 The styling fields are `bg_color`, `border_color`, `border_width`, `border_style`, `shadow_size`, `shadow_angle`, `shadow_opacity`, `shadow_color`, `inset_size`, `inset_angle`, `inset_opacity` and `inset_color`. More examples are in the folder `examples`.
 
+### Glass effect
+
+In the group **Background** (Styling) the slider **Blur behind the card** blurs the area behind the card (0-40 px, YAML `blur`). For the Style Card, the switch **Remove background of the embedded card** (`wrapper_clear: true`) removes background, border, shadow and own blur of the embedded card, so the frame shows through. Typical glass look: gradient from white 15 % to 5 % opacity, blur 20-30 px, a fine light border.
+
+- The effect needs something visible behind the card, for example a background image in the theme (`lovelace-background`). On a flat color the blur cannot be seen.
+- The switch only works for embedded cards that draw their surface with `ha-card`.
+- Themes with their own `ha-card` rules (for example card_mod) can overlay the effect.
+
 ### Color field
 
 All color fields of the Styling area work the same way: theme color chips (Primary, Accent, Success, Warning, Error, Text, Card), a color picker with opacity, and a text mode for any CSS color or theme variable. Background, card (on) and the status background also offer **gradients** (linear or radial, with transparency, with a few presets). The value is stored as plain CSS (hex, `rgba()`, `var(--...)`, `linear-gradient(...)`), so YAML written by hand keeps working. Shadows use a size, an angle, an opacity slider and a color; the switch **evenly** puts the shadow around the whole card.
@@ -95,6 +103,8 @@ In the group **Size** you can scale the embedded card, for example to show a lar
 | **Maximum width / Minimum height** | `wrapper_max_width`, `wrapper_min_height` | In px, 0 = off. |
 | **Vertical alignment** | `wrapper_valign` | `top`, `center`, `bottom` (with a fixed height). |
 | **Name** | `name`, `name_align`, `title_font_size`, `title_color`, `name_gap` | Own name above the card (alignment `left`/`center`/`right`, size in px, space below in px, default 8). The name is not scaled. |
+
+The fields **Scaling** and **Vertical alignment** are no longer shown in the editor; the YAML keys `wrapper_scale_mode` and `wrapper_valign` still work.
 
 To get different sizes for name and state, hide the name inside the embedded card and use the own name of the Style Card.
 
